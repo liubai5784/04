@@ -183,12 +183,3 @@ function randomHex(length) {
   crypto.getRandomValues(bytes);
   return [...bytes].map(byte => byte.toString(16).padStart(2, "0")).join("");
 }
-
-export async function migratePasswordBatch(env){
-  const db=getDb(env), schema=await ensureAuthSchema(env), col=q(schema.passwordCol), name=q(schema.usernameCol);
-  const {results}=await db.prepare(`SELECT ${name} AS n,${col} AS p FROM users WHERE ${col} IS NOT NULL AND (length(${col})!=146 OR substr(${col},1,17) != 'pbkdf2-sha256-v1:') LIMIT 2`).all();
-  for(const row of results){
-    await db.prepare(`UPDATE users SET ${col}=? WHERE ${name}=? AND ${col}=?`).bind(await encodePassword(String(row.p)),row.n,row.p).run();
-  }
-  return results.length;
-}

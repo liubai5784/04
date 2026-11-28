@@ -1,7 +1,5 @@
-import {random,digest,encodePassword,verifyPassword} from '../lib/password.js';
-import {migratePasswordBatch} from './api/_loginCommon.js';
+import {random,digest,verifyPassword} from '../lib/password.js';
 
-const proof='24b3d07b9b3247bd7cb76ee07247b90d8fb625b0b07603206f5d86a5252f9cdb';
 const ttl=3600;
 const noStore={'Cache-Control':'private, no-store'};
 const json=(data,status=200)=>Response.json(data,{status,headers:noStore});
@@ -18,23 +16,13 @@ function form(msg='',status=200){
 export async function onRequest(ctx){
   const {request,env}=ctx,url=new URL(request.url),method=request.method;
   let path;try{path=decodeURIComponent(url.pathname).replace(/\/{2,}/g,'/').toLowerCase()}catch{return json({},400)}
-  const setup=path==='/api/room-admin-setup';
   const page=/^\/admin(?:\/|$)|^\/websites\/login-site\/admin(?:\.html)?\/?$/.test(path);
   const read=['GET','HEAD','OPTIONS'].includes(method);
   const api=/^\/api\/admin(?:\/|$)/.test(path)||(!read&&/^\/api\/(photos|site-config)(?:\/|$)/.test(path));
-  if(!setup&&!page&&!api)return ctx.next();
+  if(!page&&!api)return ctx.next();
   try{
     const db=env.PHOTO_DB;if(!db)return json({error:'后台未连接数据库'},503);
     if(!read&&request.headers.get('Origin')!==url.origin)return json({error:'请求来源无效'},403);
-    if(setup){
-      if(method!=='POST'||await digest(request.headers.get('Authorization')||'')!==proof)return json({},404);
-      await init(db);
-      const data=await request.json();
-      if(data.migrate)return json({count:await migratePasswordBatch(env)});
-      if(!/^\d{6}$/.test(data.pin))return json({},400);
-      const res=await db.prepare('INSERT INTO room_admin_secret VALUES(1,?) ON CONFLICT(id) DO NOTHING').bind(await encodePassword(data.pin)).run();
-      return json({initialized:!!res.meta.changes});
-    }
     await init(db);
     const now=Math.floor(Date.now()/1000);
     const token=request.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-roomadmin=([a-f0-9]{64})(?:;|$)/)?.[1];
