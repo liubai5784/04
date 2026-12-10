@@ -22,7 +22,12 @@ export async function onRequest(ctx){
   if(!page&&!api)return ctx.next();
   try{
     const db=env.PHOTO_DB;if(!db)return json({error:'后台未连接数据库'},503);
-    if(!read&&request.headers.get('Origin')!==url.origin)return json({error:'请求来源无效'},403);
+    if (!read) {
+      const origin = request.headers.get('Origin');
+      const fromPublicSite = url.origin === 'https://04-5sj.pages.dev' &&
+        origin === 'https://warma.net.cn';
+      if (origin !== url.origin && !fromPublicSite) return json({error:'请求来源无效'},403);
+    }
     await init(db);
     const now=Math.floor(Date.now()/1000);
     const token=request.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-roomadmin=([a-f0-9]{64})(?:;|$)/)?.[1];
