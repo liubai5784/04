@@ -26,19 +26,11 @@
         <a class="nav-trigger" href="javascript:void(0)">照片</a>
         <div class="nav-menu">
           <a href="#gallery">作品墙</a>
-          <a href="admin/index.html#upload">上传照片</a>
         </div>
       </div>
       <div class="nav-item">
         <a class="nav-trigger" href="javascript:void(0)">工具</a>
         <div class="nav-menu" id="toolsMenu"></div>
-      </div>
-      <div class="nav-item">
-        <a class="nav-trigger" href="javascript:void(0)">后台</a>
-        <div class="nav-menu">
-          <a href="admin/index.html#links">入口管理</a>
-          <a href="admin/index.html#upload">上传照片</a>
-        </div>
       </div>
     </nav>
   </header>
@@ -70,7 +62,9 @@
 
       <div class="status-layout">
         <article class="status-main-card">
-          <img class="status-avatar" src="assets/images/mmexport1781518372846.jpg" alt="留白的头像" loading="lazy" />
+          <a href="admin/index.html" aria-label="进入后台" style="align-self:flex-start;border-radius:24px;margin-bottom:18px">
+            <img style="margin-bottom:0" class="status-avatar" src="assets/images/mmexport1781518372846.jpg" alt="留白的头像" loading="lazy" />
+          </a>
           <p class="status-kicker">当前状态</p>
           <h3 id="statusHeadline">半清醒但还能动</h3>
           <p id="statusSummary">系统正在读取今日精神状态……</p>
