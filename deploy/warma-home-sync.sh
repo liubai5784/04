@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-root=/var/www/warma/releases/06b0788
+root=/var/www/warma/local-1214
 page="$root/index.html"
 unit=warma-home-sync
 program=/usr/local/sbin/$unit
