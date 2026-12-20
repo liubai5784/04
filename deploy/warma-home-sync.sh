@@ -6,20 +6,35 @@ page="$root/index.html"
 unit=warma-home-sync
 program=/usr/local/sbin/$unit
 state=/var/lib/$unit
-url=https://raw.githubusercontent.com/liubai5784/04/main/index.html
+api_url=https://api.github.com/repos/liubai5784/04/contents/index.html?ref=main
+raw_url=https://raw.githubusercontent.com/liubai5784/04/main/index.html
+
+valid_home() {
+  grep -Fqi '<!doctype html>' "$1" &&
+  grep -Fq '</html>' "$1" &&
+  grep -Fq '留白的作品空间' "$1"
+}
 
 sync_home() (
   candidate=$(mktemp "$root/.warma-home.XXXXXXXX")
   trap 'rm -f "$candidate"' EXIT
-  curl -fsSL --retry 2 --connect-timeout 8 --max-time 30 "$url" -o "$candidate"
-  grep -Fqi '<!doctype html>' "$candidate"
-  grep -Fq '</html>' "$candidate"
-  if cmp -s "$candidate" "$page"; then exit 0; fi
+  # GitHub API is preferred; raw.githubusercontent.com may be unreachable.
+  if ! curl -4 -fsSL --connect-timeout 8 --max-time 20 \
+    -H 'Accept: application/vnd.github.raw+json' "$api_url" -o "$candidate" || ! valid_home "$candidate"; then
+    echo 'API download unavailable or invalid; trying raw GitHub URL.' >&2
+    curl -4 -fsSL --connect-timeout 8 --max-time 20 "$raw_url" -o "$candidate"
+    valid_home "$candidate"
+  fi
+  if cmp -s "$candidate" "$page"; then
+    echo "Homepage already up to date."
+    exit 0
+  fi
   cp -p -- "$page" "$state/previous.html.tmp"
   mv -f -- "$state/previous.html.tmp" "$state/previous.html"
   chmod --reference="$page" "$candidate"
   chown --reference="$page" "$candidate"
   mv -fT -- "$candidate" "$page"
+  echo "Homepage updated successfully."
 )
 
 case "${1:-}" in
