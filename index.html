@@ -8,12 +8,91 @@
   <link rel="stylesheet" href="mobile-fix.css?v=1" />
   <link rel="stylesheet" href="gallery-cleanup.css?v=1" />
   <link rel="stylesheet" href="status-panel.css?v=2" />
+
+<style id="mechanics-styles">
+#mechanics-formulas[hidden],body.mechanics-route #home>section:not(#mechanics-formulas){display:none!important}
+html:has(body.mechanics-route){scroll-behavior:auto} body.mechanics-route main{width:min(1280px,calc(100% - 48px));padding:34px 0}
+#mechanics-formulas{--mf-panel:#0b2436;--mf-sub:#88a9bc;--mf-border:#274657;--mf-primary:#82d6fa;max-width:1280px;margin:0 auto;color:var(--text,#eef9ff);padding:0}
+#mechanics-formulas *,#mechanics-formulas *::before,#mechanics-formulas *::after{box-sizing:border-box}
+#mechanics-formulas button,#mechanics-formulas input{font:inherit}
+#mechanics-formulas button{cursor:pointer;color:inherit}
+#mechanics-formulas button:focus-visible,#mechanics-formulas a:focus-visible,#mechanics-formulas input:focus-visible{outline:2px solid var(--mf-primary);outline-offset:3px}
+#mechanics-formulas .mf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 0 24px}
+#mechanics-formulas .mf-kicker{font-size:12px;font-weight:700;letter-spacing:.17em;color:var(--mf-primary);margin:0 0 10px;text-transform:uppercase}
+#mechanics-formulas h1{font-size:clamp(29px,4vw,48px);line-height:1.15;margin:0 0 10px;letter-spacing:-.035em}
+#mechanics-formulas .mf-intro{font-size:14px;color:var(--mf-sub);margin:0;line-height:1.7}
+#mechanics-formulas .mf-back{flex-shrink:0;color:var(--mf-primary);font-size:14px;text-decoration:none;border:1px solid var(--mf-border);border-radius:10px;padding:10px 14px}
+#mechanics-formulas .mf-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+#mechanics-formulas .mf-course{border:1px solid var(--mf-border);background:#102c3f;border-radius:16px;padding:16px;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr);gap:13px;align-items:center;min-width:0}
+#mechanics-formulas .mf-course[aria-pressed=true]{border-color:#74c7ed;background:#153b51;box-shadow:inset 0 0 0 1px #74c7ed}
+#mechanics-formulas .mf-course-icon{width:44px;height:44px;border-radius:12px;background:#20485c;display:grid;place-items:center;font-family:Cambria Math,serif;font-size:25px;color:#bce8fc}
+#mechanics-formulas .mf-course-title{display:block;font-weight:800;font-size:18px;line-height:1.35}
+#mechanics-formulas .mf-course-count{display:block;color:var(--mf-sub);font-size:12px;margin-top:5px}
+#mechanics-formulas .mf-grid{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:18px;align-items:start}
+#mechanics-formulas .mf-sidebar,#mechanics-formulas .mf-main{background:var(--mf-panel);border:1px solid var(--mf-border);border-radius:20px;min-width:0}
+#mechanics-formulas .mf-sidebar{padding:15px}
+#mechanics-formulas .mf-side-label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 13px;color:#cae7f6;font-weight:700}
+#mechanics-formulas .mf-side-label small{color:var(--mf-sub);font-weight:400}
+#mechanics-formulas .mf-chapters{display:grid;gap:4px}
+#mechanics-formulas .mf-chapter{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 9px;text-align:left;border-radius:10px;border:1px solid transparent;background:transparent;line-height:1.4;font-size:13px;min-width:0}
+#mechanics-formulas .mf-chapter[aria-current=true]{background:#1c4055;border-color:#38657a}
+#mechanics-formulas .mf-chapter:hover{background:#183449}
+#mechanics-formulas .mf-chapter-num{font-size:12px;color:var(--mf-primary);font-variant-numeric:tabular-nums}
+#mechanics-formulas .mf-dot{width:7px;height:7px;border-radius:50%;background:#607d8d;margin:3px}
+#mechanics-formulas .mf-dot[data-status=studying]{background:#f4ce76}
+#mechanics-formulas .mf-dot[data-status=ready]{background:#79dfb1}
+#mechanics-formulas .mf-main{padding:26px;min-height:520px}
+#mechanics-formulas .mf-search{width:100%;padding:13px 14px;border:1px solid #325267;border-radius:12px;background:#071b2b;color:#eef9ff;margin-bottom:22px;min-height:44px}
+#mechanics-formulas .mf-search::placeholder{color:#7594a9}
+#mechanics-formulas .mf-chapter-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+#mechanics-formulas .mf-chapter-header h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:5px 0 9px;letter-spacing:-.02em}
+#mechanics-formulas .mf-meta{font-size:12px;color:var(--mf-sub);line-height:1.6}
+#mechanics-formulas .mf-state{font-size:12px;line-height:1;padding:8px 11px;border-radius:99px;background:#213d50;color:#a5c3d4;white-space:nowrap}
+#mechanics-formulas .mf-state[data-status=studying]{background:#493a25;color:#f4ce76}
+#mechanics-formulas .mf-state[data-status=ready]{background:#173e3a;color:#96e9c6}
+#mechanics-formulas .mf-empty{min-height:270px;margin-top:22px;border:1px dashed #36556b;border-radius:15px;background:#0a1e2f;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px}
+#mechanics-formulas .mf-empty-symbol{font-family:Cambria Math,serif;font-size:42px;color:#80c2e3;line-height:1;margin-bottom:17px}
+#mechanics-formulas .mf-empty strong{font-size:18px;margin-bottom:8px}
+#mechanics-formulas .mf-empty p{font-size:13px;color:var(--mf-sub);line-height:1.7;max-width:420px;margin:0}
+#mechanics-formulas .mf-formulas{display:grid;gap:12px;margin-top:18px}
+#mechanics-formulas .mf-formula{padding:17px;border:1px solid #294657;border-radius:14px;background:#102b3d}
+#mechanics-formulas .mf-formula h3{font-size:16px;margin:0 0 12px}
+#mechanics-formulas .mf-math{overflow-x:auto;padding:16px 12px;min-height:54px;border-radius:10px;background:#081c2b;display:block;color:#e5f6ff;font-size:clamp(19px,2.5vw,24px)}
+#mechanics-formulas .mf-math math{display:block;margin-inline:auto;max-width:none;width:max-content}
+#mechanics-formulas .mf-detail{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;line-height:1.7;margin-top:12px;font-size:13px;color:#c9deea}
+#mechanics-formulas .mf-detail span:first-child{color:var(--mf-sub)}
+#mechanics-formulas .mf-result-link{color:var(--mf-primary);text-decoration:none;font-size:13px}
+#mechanics-formulas .mf-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--mf-sub);font-size:12px;line-height:1.5}
+#mechanics-entry{margin-bottom:14px}
+#mechanics-entry .mf-entry-icon{font-family:Cambria Math,serif;font-size:26px}
+@media(max-width:760px){
+ body.mechanics-route main{width:calc(100% - 24px);padding:18px 0}
+ #mechanics-formulas .mf-top{padding:5px 2px 18px;gap:8px}
+ #mechanics-formulas .mf-back{font-size:12px;padding:8px 10px}
+ #mechanics-formulas .mf-courses{gap:8px;margin-bottom:13px}
+ #mechanics-formulas .mf-course{grid-template-columns:31px minmax(0,1fr);gap:9px;padding:12px 10px}
+ #mechanics-formulas .mf-course-icon{width:31px;height:31px;font-size:20px;border-radius:8px}
+ #mechanics-formulas .mf-course-title{font-size:15px}
+ #mechanics-formulas .mf-course-count{font-size:11px}
+ #mechanics-formulas .mf-grid{grid-template-columns:1fr;gap:12px}
+ #mechanics-formulas .mf-sidebar{padding:9px;overflow:hidden}
+ #mechanics-formulas .mf-side-label{padding:5px 6px 8px}
+ #mechanics-formulas .mf-chapters{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:5px;max-width:100%}
+ #mechanics-formulas .mf-chapter{flex:0 0 auto;max-width:230px;grid-template-columns:auto minmax(0,1fr) auto;padding:10px 9px;font-size:12px;scroll-snap-align:start;background:#102b3e;min-height:48px}
+ #mechanics-formulas .mf-main{padding:17px;min-height:390px}
+ #mechanics-formulas .mf-search{margin-bottom:16px}
+ #mechanics-formulas .mf-empty{min-height:235px;margin-top:16px}
+ #mechanics-formulas .mf-formula{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){#mechanics-formulas *{scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
   <div class="site-bg"></div>
   <header class="topbar">
     <a class="brand" href="#home">留白 / 作品空间</a>
     <nav class="nav" aria-label="主导航">
+      <div class="nav-item"><a class="nav-trigger nav-single" href="#mechanics-formulas">力学公式</a></div>
       <div class="nav-item"><a class="nav-trigger nav-single" href="/projects/mindatlas/">心理测评馆</a></div>
       <div class="nav-item">
         <a class="nav-trigger nav-single" href="#status-panel">状态面板</a>
@@ -128,6 +207,12 @@
         <p class="eyebrow">Tool Box</p>
         <h2>学习工具箱</h2>
       </div>
+      
+      <a id="mechanics-entry" class="tool-item" href="#mechanics-formulas" style="text-decoration:none;color:inherit">
+        <span class="tool-index mf-entry-icon" aria-hidden="true">∑</span>
+        <div><h3 style="margin:0">力学公式汇总</h3><p>流体力学 · 弹性力学｜按章节查阅复习公式</p></div>
+        <span class="tool-link">打开 →</span>
+      </a>
       <div class="tool-list" id="toolList"></div>
     </section>
 
@@ -158,6 +243,23 @@
         </article>
       </div>
     </section>
+  
+<section id="mechanics-formulas" hidden aria-labelledby="mf-title">
+  <header class="mf-top">
+    <div><p class="mf-kicker">Mechanics / Formula Library</p><h1 id="mf-title">力学公式汇总</h1><p class="mf-intro">按学习进度逐章更新，随时查阅章末公式。</p></div>
+    <a class="mf-back" href="#tools">返回工具箱 ↗</a>
+  </header>
+  <div class="mf-courses" id="mf-courses" aria-label="选择课程"></div>
+  <div class="mf-grid">
+    <aside class="mf-sidebar"><div class="mf-side-label">章节目录 <small id="mf-progress"></small></div><div class="mf-chapters" id="mf-chapters" aria-label="选择章节"></div></aside>
+    <div class="mf-main">
+      <input class="mf-search" id="mf-search" type="search" placeholder="搜索当前课程的公式、章节或物理量" aria-label="搜索当前课程">
+      <div id="mf-content" aria-live="polite"></div>
+    </div>
+  </div>
+  <footer class="mf-foot"><span id="mf-source"></span><span id="mf-updated"></span></footer>
+</section>
+
   </main>
 
   <footer class="footer">
@@ -173,5 +275,323 @@
 
   <script src="script.js?v=20260615-reaction"></script>
   <script src="status-panel.js?v=2"></script>
+
+<!-- Formula library update contract: edit only mechanics-data JSON for progress/content updates.
+     status: pending | studying | ready. updatedAt: ISO date or null.
+     formulas: [{id,title,mathml:[MathML inner XML strings],symbols,meaning,conditions,keywords}].
+     Keep chapter IDs stable. Use arrow accents for vectors. Never include script/HTML in mathml.
+     Rendered with native HTML MathML; no external formula library or API credentials. -->
+<script type="application/json" id="mechanics-data">
+{
+  "schemaVersion": 1,
+  "updatedAt": null,
+  "courses": [
+    {
+      "id": "fluid",
+      "title": "流体力学",
+      "textbook": "《流体力学》景思睿等",
+      "chapters": [
+        {
+          "id": "fluid-01",
+          "number": 1,
+          "title": "流体及其主要物理性质",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "fluid-02",
+          "number": 2,
+          "title": "流体静力学",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "fluid-03",
+          "number": 3,
+          "title": "流体运动学基础",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "fluid-04",
+          "number": 4,
+          "title": "流体动力学基础",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "fluid-05",
+          "number": 5,
+          "title": "相似原理与量纲分析",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "fluid-06",
+          "number": 6,
+          "title": "理想不可压缩流体的定常流动",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "fluid-07",
+          "number": 7,
+          "title": "通道内的粘性流动",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "fluid-08",
+          "number": 8,
+          "title": "粘性不可压缩流体绕物体的流动",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "fluid-09",
+          "number": 9,
+          "title": "定常一元可压缩气流",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        }
+      ]
+    },
+    {
+      "id": "elastic",
+      "title": "弹性力学",
+      "textbook": "《弹性理论基础》第2版 · 陆明万、罗学富",
+      "chapters": [
+        {
+          "id": "elastic-01",
+          "number": 1,
+          "title": "绪论",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "elastic-02",
+          "number": 2,
+          "title": "应力理论",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "elastic-03",
+          "number": 3,
+          "title": "应变理论",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "elastic-04",
+          "number": 4,
+          "title": "本构关系",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "elastic-05",
+          "number": 5,
+          "title": "弹性理论的微分提法、解法及一般原理",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "elastic-06",
+          "number": 6,
+          "title": "柱形杆问题",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "elastic-07",
+          "number": 7,
+          "title": "平面问题",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "elastic-08",
+          "number": 8,
+          "title": "复变函数解法",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "elastic-09",
+          "number": 9,
+          "title": "空间问题",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "elastic-10",
+          "number": 10,
+          "title": "能量原理",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "elastic-11",
+          "number": 11,
+          "title": "平板弯曲问题",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "elastic-12",
+          "number": 12,
+          "title": "热应力",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        },
+        {
+          "id": "elastic-13",
+          "number": 13,
+          "title": "弹性波",
+          "status": "pending",
+          "updatedAt": null,
+          "formulas": []
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script id="mechanics-app">
+(() => {
+'use strict';
+const route='mechanics-formulas';
+const scope=document.getElementById(route);
+const data=JSON.parse(document.getElementById('mechanics-data').textContent);
+const courseBox=document.getElementById('mf-courses');
+const chapterBox=document.getElementById('mf-chapters');
+const content=document.getElementById('mf-content');
+const search=document.getElementById('mf-search');
+const states={pending:'待整理',studying:'学习中',ready:'已收录'};
+const ns='http://www.w3.org/1998/Math/MathML';
+const allowed=new Set('math mrow mi mn mo mtext mfrac msqrt mroot msup msub msubsup mover munder munderover mtable mtr mtd mspace mfenced menclose mstyle'.split(' '));
+const attrs=new Set('accent accentunder stretchy symmetric fence separator displaystyle scriptlevel mathvariant columnalign rowalign columnspacing rowspacing width height depth open close separators notation'.split(' '));
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+function appendMath(parent,source){
+  const wrap=el('div','mf-math');
+  try {
+    const root=new DOMParser().parseFromString('<math xmlns="'+ns+'" display="block">'+source+'</math>','application/xml').documentElement;
+    if(root.localName!=='math')throw Error('Invalid MathML');
+    function safe(node){
+      if(node.nodeType===3)return document.createTextNode(node.nodeValue);
+      if(node.nodeType!==1||node.namespaceURI!==ns||!allowed.has(node.localName))throw Error('Unsupported MathML');
+      const copy=document.createElementNS(ns,node.localName);
+      for(const a of node.attributes){if(attrs.has(a.localName)&&!a.namespaceURI)copy.setAttribute(a.localName,a.value);}
+      for(const child of node.childNodes){if(child.nodeType===1||child.nodeType===3)copy.append(safe(child));}
+      return copy;
+    }
+    const math=safe(root);math.setAttribute('display','block');wrap.append(math);
+  }catch(e){wrap.textContent='公式待校验';}
+  parent.append(wrap);
+}
+function formulaCard(f,chapter,course,withLink=false){
+  const card=el('article','mf-formula');
+  card.append(el('h3','',f.title));
+  if(withLink){const a=el('a','mf-result-link','第'+chapter.number+'章 · '+chapter.title);a.href='#'+route+'/'+course.id+'/'+chapter.id;a.addEventListener('click',()=>{if(a.hash===location.hash){search.value='';updateContent();}});card.append(a);}
+  for(const m of f.mathml||[])appendMath(card,m);
+  for(const [label,value] of [['符号说明',f.symbols],['物理意义',f.meaning],['适用条件',f.conditions]])if(value){const line=el('div','mf-detail');line.append(el('span','',label),el('span','',value));card.append(line);}
+  return card;
+}
+function empty(title,msg){
+ const b=el('div','mf-empty');b.append(el('div','mf-empty-symbol','∑'),el('strong','',title),el('p','',msg));return b;
+}
+function path(){const p=location.hash.slice(1).split('/');return p[0]===route?p:null;}
+function getCurrent(){
+ const p=path();
+ const course=data.courses.find(c=>c.id===p?.[1])||data.courses[0];
+ const chapter=course.chapters.find(ch=>ch.id===p?.[2])||course.chapters[0];
+ return {course,chapter};
+}
+function setRoute(course,chapter){location.hash=route+'/'+course.id+'/'+chapter.id;}
+function updateContent(){
+ const {course,chapter}=getCurrent();
+ const query=search.value.trim().toLocaleLowerCase();
+ content.replaceChildren();
+ if(query){
+   const matches=[];
+   for(const ch of course.chapters){
+     const chapterMatch=(ch.title+' 第'+ch.number+'章').toLocaleLowerCase().includes(query);
+     for(const f of ch.formulas){
+       const hay=[f.title,f.symbols,f.meaning,f.conditions,f.keywords,...(f.mathml||[])].flat().join(' ').toLocaleLowerCase();
+       if(chapterMatch||hay.includes(query))matches.push({f,ch});
+     }
+     if(chapterMatch&&ch.formulas.length===0)matches.push({ch});
+   }
+   const h=el('div','mf-chapter-header');h.append(el('h2','','搜索结果（'+matches.length+'）'));content.append(h);
+   if(!matches.length){content.append(empty('未找到匹配内容','目前仅显示已录入的公式及预建章节，请尝试其他关键词。'));return;}
+   const list=el('div','mf-formulas');
+   for(const {f,ch} of matches){
+     if(f)list.append(formulaCard(f,ch,course,true));
+     else{const c=el('article','mf-formula');const a=el('a','mf-result-link','第'+ch.number+'章 · '+ch.title);a.href='#'+route+'/'+course.id+'/'+ch.id;a.addEventListener('click',()=>{if(a.hash===location.hash){search.value='';updateContent();}});c.append(a,el('p','mf-meta','尚未收录公式'));list.append(c);}
+   }
+   content.append(list);return;
+ }
+ const head=el('div','mf-chapter-header');
+ const group=el('div');group.append(el('div','mf-meta','第 '+String(chapter.number).padStart(2,'0')+' 章'),el('h2','',chapter.title),el('div','mf-meta',chapter.formulas.length+' 条公式'+(chapter.updatedAt?' · 更新于 '+chapter.updatedAt:'')));
+ const state=el('span','mf-state',states[chapter.status]||states.pending);state.dataset.status=chapter.status;head.append(group,state);content.append(head);
+ if(!chapter.formulas.length){content.append(empty('本章暂未收录公式','随学习进度更新。完成本章复习后，将在这里展示整理好的公式、符号含义及适用条件。'));return;}
+ const list=el('div','mf-formulas');for(const f of chapter.formulas)list.append(formulaCard(f,chapter,course));content.append(list);
+}
+function render(){
+ const {course,chapter}=getCurrent();
+ courseBox.replaceChildren();
+ for(const c of data.courses){
+   const btn=el('button','mf-course');btn.type='button';btn.setAttribute('aria-pressed',String(c.id===course.id));
+   const icon=el('span','mf-course-icon',c.id==='fluid'?'∇':'σ');icon.setAttribute('aria-hidden','true');
+   const info=el('span');const n=c.chapters.reduce((total,ch)=>total+ch.formulas.length,0);
+   info.append(el('span','mf-course-title',c.title),el('span','mf-course-count',c.chapters.length+' 章 · '+n+' 条公式'));btn.append(icon,info);
+   btn.addEventListener('click',()=>{search.value='';setRoute(c,c.chapters.find(ch=>ch.status==='studying')||c.chapters.find(ch=>ch.status!=='ready')||c.chapters[0]);});courseBox.append(btn);
+ }
+ chapterBox.replaceChildren();
+ for(const ch of course.chapters){
+   const btn=el('button','mf-chapter');btn.type='button';btn.setAttribute('aria-current',String(ch.id===chapter.id));btn.title=(states[ch.status]||states.pending)+' · '+ch.formulas.length+' 条公式';
+   const dot=el('span','mf-dot');dot.dataset.status=ch.status;dot.setAttribute('aria-hidden','true');
+   btn.append(el('span','mf-chapter-num',String(ch.number).padStart(2,'0')),el('span','',ch.title),dot);
+   btn.addEventListener('click',()=>{search.value='';if(ch.id===chapter.id)updateContent();else setRoute(course,ch);});chapterBox.append(btn);
+ }
+ document.getElementById('mf-progress').textContent=course.chapters.filter(ch=>ch.status==='ready').length+'/'+course.chapters.length+' 已收录';
+ document.getElementById('mf-source').textContent='章节依据：'+course.textbook;
+ document.getElementById('mf-updated').textContent=data.updatedAt?'公式库更新：'+data.updatedAt:'等待首次内容更新';
+ updateContent();
+ const selected=chapterBox.querySelector('[aria-current=true]');
+ if(selected&&chapterBox.scrollWidth>chapterBox.clientWidth)chapterBox.scrollLeft=selected.offsetLeft-chapterBox.offsetLeft;
+}
+function sync(){
+ const open=!!path();scope.hidden=!open;document.body.classList.toggle('mechanics-route',open);
+ if(open){search.value='';render();window.scrollTo({top:0,behavior:'auto'});document.title='力学公式汇总 · 留白的作品空间';}
+ else {document.title='留白的作品空间';if(location.hash==='#tools')requestAnimationFrame(()=>document.getElementById('tools')?.scrollIntoView());}
+}
+search.addEventListener('input',updateContent);
+window.addEventListener('hashchange',sync);sync();
+})();
+</script>
+
 </body>
 </html>
