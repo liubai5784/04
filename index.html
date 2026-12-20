@@ -284,7 +284,7 @@ html:has(body.mechanics-route){scroll-behavior:auto} body.mechanics-route main{w
 <script type="application/json" id="mechanics-data">
 {
   "schemaVersion": 1,
-  "updatedAt": null,
+  "updatedAt": "2026-12-20",
   "courses": [
     {
       "id": "fluid",
@@ -295,33 +295,580 @@ html:has(body.mechanics-route){scroll-behavior:auto} body.mechanics-route main{w
           "id": "fluid-01",
           "number": 1,
           "title": "流体及其主要物理性质",
-          "status": "pending",
-          "updatedAt": null,
-          "formulas": []
+          "status": "ready",
+          "updatedAt": "2026-12-20",
+          "formulas": [
+            {
+              "id": "f01-density",
+              "title": "密度",
+              "mathml": [
+                "<mrow><mi>ρ<\/mi><mo>=<\/mo><mfrac><mi>m<\/mi><mi>V<\/mi><\/mfrac><\/mrow>"
+              ],
+              "symbols": "ρ（rho，柔）：密度，kg/m³；m：质量，kg；V：体积，m³。",
+              "meaning": "单位体积的流体质量。",
+              "conditions": "均匀流体；非均匀流体取局部密度。",
+              "keywords": [
+                "密度",
+                "质量",
+                "体积"
+              ]
+            },
+            {
+              "id": "f01-newton-viscosity",
+              "title": "牛顿内摩擦定律",
+              "mathml": [
+                "<mrow><mi>τ<\/mi><mo>=<\/mo><mi>μ<\/mi><mfrac><mrow><mi>d<\/mi><mi>u<\/mi><\/mrow><mrow><mi>d<\/mi><mi>y<\/mi><\/mrow><\/mfrac><\/mrow>",
+                "<mrow><mi>F<\/mi><mo>=<\/mo><mi>τ<\/mi><mi>A<\/mi><mo>=<\/mo><mi>μ<\/mi><mi>A<\/mi><mfrac><mrow><mi>d<\/mi><mi>u<\/mi><\/mrow><mrow><mi>d<\/mi><mi>y<\/mi><\/mrow><\/mfrac><\/mrow>",
+                "<mrow><mi>F<\/mi><mo>=<\/mo><mfrac><mrow><mi>μ<\/mi><mi>A<\/mi><mi>U<\/mi><\/mrow><mi>h<\/mi><\/mfrac><\/mrow>"
+              ],
+              "symbols": "τ（tau，套）：切应力，Pa；μ（mu，缪）：动力黏度，Pa·s；u：切向速度；y：法向坐标；A：面积；U：平板相对速度；h：间距。",
+              "meaning": "相邻流层的速度梯度越大，单位面积黏性剪切力越大。",
+              "conditions": "牛顿流体简单剪切；末式用于两平板之间的线性速度分布，取力的大小。",
+              "keywords": [
+                "内摩擦",
+                "黏性",
+                "平板",
+                "剪切应力"
+              ]
+            },
+            {
+              "id": "f01-kinematic-viscosity",
+              "title": "运动黏度",
+              "mathml": [
+                "<mrow><mi>ν<\/mi><mo>=<\/mo><mfrac><mi>μ<\/mi><mi>ρ<\/mi><\/mfrac><\/mrow>"
+              ],
+              "symbols": "ν（nu，纽）：运动黏度，m²/s；μ：动力黏度；ρ：密度。",
+              "meaning": "衡量动量扩散能力；与动力黏度不同。",
+              "conditions": "使用相同温度、压力下的 μ 和 ρ。",
+              "keywords": [
+                "运动黏度",
+                "动量扩散"
+              ]
+            },
+            {
+              "id": "f01-bulk",
+              "title": "体积弹性模量及压缩变形",
+              "mathml": [
+                "<mrow><msub><mi>E<\/mi><mi>v<\/mi><\/msub><mo>=<\/mo><mo>−<\/mo><mi>V<\/mi><mfrac><mrow><mi>d<\/mi><mi>p<\/mi><\/mrow><mrow><mi>d<\/mi><mi>V<\/mi><\/mrow><\/mfrac><mo>=<\/mo><mi>ρ<\/mi><mfrac><mrow><mi>d<\/mi><mi>p<\/mi><\/mrow><mrow><mi>d<\/mi><mi>ρ<\/mi><\/mrow><\/mfrac><\/mrow>",
+                "<mrow><mi>Δ<\/mi><mi>V<\/mi><mo>≈<\/mo><mo>−<\/mo><mfrac><mrow><mi>V<\/mi><mi>Δ<\/mi><mi>p<\/mi><\/mrow><msub><mi>E<\/mi><mi>v<\/mi><\/msub><\/mfrac><\/mrow>"
+              ],
+              "symbols": "Eᵥ：体积弹性模量，Pa；p：压强；V：体积；ρ：密度；Δp、ΔV：压强及体积增量。",
+              "meaning": "衡量流体抗体积压缩能力；增压时体积减小，故有负号。",
+              "conditions": "固定质量、给定热力学过程；增量式仅用于微小压缩。",
+              "keywords": [
+                "体积弹性",
+                "压缩性"
+              ]
+            },
+            {
+              "id": "f01-gas-bulk",
+              "title": "理想气体的体积弹性模量",
+              "mathml": [
+                "<mrow><msub><mi>E<\/mi><mi>v<\/mi><\/msub><mo>=<\/mo><mi>p<\/mi><mtext>（等温）<\/mtext><\/mrow>",
+                "<mrow><msub><mi>E<\/mi><mi>v<\/mi><\/msub><mo>=<\/mo><mi>κ<\/mi><mi>p<\/mi><mtext>（等熵）<\/mtext><\/mrow>"
+              ],
+              "symbols": "κ（kappa，卡帕）：比热比；p：绝对压强；Eᵥ：体积弹性模量。",
+              "meaning": "同一理想气体在等温、等熵压缩时的抗压缩能力不同。",
+              "conditions": "理想气体；等熵式适用于比热比近似不变的等熵过程。",
+              "keywords": [
+                "等温",
+                "等熵",
+                "理想气体"
+              ]
+            },
+            {
+              "id": "f01-incompressible",
+              "title": "不可压缩流动的密度条件",
+              "mathml": [
+                "<mrow><mfrac><mrow><mi>D<\/mi><mi>ρ<\/mi><\/mrow><mrow><mi>D<\/mi><mi>t<\/mi><\/mrow><\/mfrac><mo>=<\/mo><mn>0<\/mn><\/mrow>"
+              ],
+              "symbols": "D/Dt：随流体质点的物质导数；ρ：密度。",
+              "meaning": "随质点运动，其密度不变。",
+              "conditions": "不可压缩假设；不必意味着所有位置初始密度相同。",
+              "keywords": [
+                "不可压缩",
+                "密度守恒"
+              ]
+            },
+            {
+              "id": "f01-tension",
+              "title": "表面张力",
+              "mathml": [
+                "<mrow><mi>F<\/mi><mo>=<\/mo><mi>σ<\/mi><mi>l<\/mi><\/mrow>"
+              ],
+              "symbols": "σ（sigma，西格玛）：表面张力系数，N/m；l：单条接触线长度。",
+              "meaning": "界面趋向减小表面积，对接触线产生切向张力。",
+              "conditions": "单个界面、单条接触线；双界面需计入两层张力。",
+              "keywords": [
+                "表面张力",
+                "界面"
+              ]
+            },
+            {
+              "id": "f01-laplace",
+              "title": "弯曲界面的附加压强（拉普拉斯公式）",
+              "mathml": [
+                "<mrow><mi>Δ<\/mi><mi>p<\/mi><mo>=<\/mo><mi>σ<\/mi><mrow><mo>(<\/mo><mfrac><mn>1<\/mn><msub><mi>R<\/mi><mn>1<\/mn><\/msub><\/mfrac><mo>+<\/mo><mfrac><mn>1<\/mn><msub><mi>R<\/mi><mn>2<\/mn><\/msub><\/mfrac><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><mi>Δ<\/mi><mi>p<\/mi><mo>=<\/mo><mfrac><mrow><mn>2<\/mn><mi>σ<\/mi><\/mrow><mi>R<\/mi><\/mfrac><mtext>（球形液滴）<\/mtext><\/mrow>",
+                "<mrow><mi>Δ<\/mi><mi>p<\/mi><mo>=<\/mo><mfrac><mrow><mn>4<\/mn><mi>σ<\/mi><\/mrow><mi>R<\/mi><\/mfrac><mtext>（薄膜肥皂泡）<\/mtext><\/mrow>"
+              ],
+              "symbols": "Δp：内外压强差；R₁、R₂：界面主曲率半径；R：球半径；σ：界面张力。",
+              "meaning": "界面曲率越大，压强跃变越大；薄膜肥皂泡有内外两个界面。",
+              "conditions": "表面张力均匀；球形公式为凸球形液滴/近似同半径双界面肥皂泡。",
+              "keywords": [
+                "附加压强",
+                "液滴",
+                "肥皂泡",
+                "曲率"
+              ]
+            },
+            {
+              "id": "f01-capillary",
+              "title": "毛细管升降高度",
+              "mathml": [
+                "<mrow><mi>h<\/mi><mo>=<\/mo><mfrac><mrow><mn>4<\/mn><mi>σ<\/mi><mrow><mi mathvariant=\"normal\">cos<\/mi><mi>θ<\/mi><\/mrow><\/mrow><mrow><mi>ρ<\/mi><mi>g<\/mi><mi>d<\/mi><\/mrow><\/mfrac><\/mrow>"
+              ],
+              "symbols": "h：毛细升降高度；θ（theta，西塔）：从液体一侧量接触角；d：圆管内径；ρ：液体密度；g：重力加速度。",
+              "meaning": "界面张力竖直分力与液柱重力平衡；cosθ 的正负决定上升或下降。",
+              "conditions": "静止细圆管、接触角稳定、忽略气体密度。",
+              "keywords": [
+                "毛细现象",
+                "接触角"
+              ]
+            },
+            {
+              "id": "f01-body-surface",
+              "title": "质量力与压力面力",
+              "mathml": [
+                "<mrow><mrow><mi>d<\/mi><mover accent=\"true\"><msub><mi>F<\/mi><mi>m<\/mi><\/msub><mo stretchy=\"true\">→<\/mo><\/mover><\/mrow><mo>=<\/mo><mi>ρ<\/mi><mover accent=\"true\"><mi>f<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mi>d<\/mi><mi>V<\/mi><\/mrow>",
+                "<mrow><mi>d<\/mi><mover accent=\"true\"><msub><mi>F<\/mi><mi>p<\/mi><\/msub><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mo>−<\/mo><mi>p<\/mi><mover accent=\"true\"><mi>n<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mi>d<\/mi><mi>A<\/mi><\/mrow>"
+              ],
+              "symbols": "f⃗：单位质量力，m/s²；ρdV：微元质量；p：压强；n⃗：外法向单位矢量；dA：面积微元。",
+              "meaning": "质量力作用于整个流体体积；正压强沿外法线反方向作用。",
+              "conditions": "微小体积或面积微元；表面力公式仅计压力法向分量。",
+              "keywords": [
+                "质量力",
+                "表面力",
+                "体力",
+                "压力",
+                "外法向"
+              ]
+            }
+          ]
         },
         {
           "id": "fluid-02",
           "number": 2,
           "title": "流体静力学",
-          "status": "pending",
-          "updatedAt": null,
-          "formulas": []
+          "status": "ready",
+          "updatedAt": "2026-12-20",
+          "formulas": [
+            {
+              "id": "f02-isotropic",
+              "title": "静压强的各向同性",
+              "mathml": [
+                "<mrow><msub><mi>p<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><msub><mi>p<\/mi><mi>y<\/mi><\/msub><mo>=<\/mo><msub><mi>p<\/mi><mi>z<\/mi><\/msub><mo>=<\/mo><msub><mi>p<\/mi><mi>n<\/mi><\/msub><\/mrow>"
+              ],
+              "symbols": "pₓ、pᵧ、p_z、p_n：不同方向截面上的静压强。",
+              "meaning": "静止流体同一点静压强与截面方向无关。",
+              "conditions": "流体相对于所选参考系静止，无静态剪应力。",
+              "keywords": [
+                "静压强",
+                "各向同性"
+              ]
+            },
+            {
+              "id": "f02-pressure-force",
+              "title": "微元压力合力",
+              "mathml": [
+                "<mrow><mi>d<\/mi><mover accent=\"true\"><msub><mi>F<\/mi><mi>p<\/mi><\/msub><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mo>−<\/mo><mo>∇<\/mo><mi>p<\/mi><mi>d<\/mi><mi>V<\/mi><\/mrow>"
+              ],
+              "symbols": "∇p：压强梯度，Pa/m；dV：体积微元。",
+              "meaning": "合压力使微元总体从高压侧趋向低压侧。",
+              "conditions": "连续流体微元；不包括黏性剪应力。",
+              "keywords": [
+                "压力梯度",
+                "压差",
+                "微元"
+              ]
+            },
+            {
+              "id": "f02-static-equilibrium",
+              "title": "流体静力学基本方程",
+              "mathml": [
+                "<mrow><mo>∇<\/mo><mi>p<\/mi><mo>=<\/mo><mi>ρ<\/mi><mrow><mo>(<\/mo><mover accent=\"true\"><mi>g<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>−<\/mo><mover accent=\"true\"><mi>a<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><mo>∇<\/mo><mi>p<\/mi><mo>=<\/mo><mi>ρ<\/mi><mover accent=\"true\"><mi>g<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mtext>（绝对静止）<\/mtext><\/mrow>",
+                "<mrow><mfrac><mrow><mo>∂<\/mo><mi>p<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>z<\/mi><\/mrow><\/mfrac><mo>=<\/mo><mo>−<\/mo><mi>ρ<\/mi><mi>g<\/mi><\/mrow>"
+              ],
+              "symbols": "g⃗：重力加速度矢量；a⃗：参考系相对惯性系的平动加速度；z：竖直向上坐标。",
+              "meaning": "静压强梯度与单位体积有效质量力平衡。",
+              "conditions": "静止或相对作平动的参考系静止流体；末式取 z 向上且仅受重力。",
+              "keywords": [
+                "静力学",
+                "相对平衡",
+                "静压分布"
+              ]
+            },
+            {
+              "id": "f02-pressure-head",
+              "title": "重力场内静压分布与测压管水头",
+              "mathml": [
+                "<mrow><mi>d<\/mi><mi>p<\/mi><mo>=<\/mo><mo>−<\/mo><mi>ρ<\/mi><mi>g<\/mi><mi>d<\/mi><mi>z<\/mi><\/mrow>",
+                "<mrow><mi>p<\/mi><mo>=<\/mo><msub><mi>p<\/mi><mn>0<\/mn><\/msub><mo>+<\/mo><mi>ρ<\/mi><mi>g<\/mi><mi>h<\/mi><\/mrow>",
+                "<mrow><mi>z<\/mi><mo>+<\/mo><mfrac><mi>p<\/mi><mrow><mi>ρ<\/mi><mi>g<\/mi><\/mrow><\/mfrac><mo>=<\/mo><mi>C<\/mi><\/mrow>"
+              ],
+              "symbols": "p₀：参考液面上的压强；h：相对该液面的竖直深度；z：向上高程；C：静水头常数。",
+              "meaning": "随深度增加压强线性增大；位置水头加压强水头保持常量。",
+              "conditions": "同一连通、均质、静止液体，ρ、g 近似恒定；压强基准必须一致。",
+              "keywords": [
+                "静水压",
+                "水头",
+                "压强",
+                "深度"
+              ]
+            },
+            {
+              "id": "f02-manometer",
+              "title": "多液柱测压计通式",
+              "mathml": [
+                "<mrow><msub><mi>p<\/mi><mtext>终<\/mtext><\/msub><mo>=<\/mo><msub><mi>p<\/mi><mtext>初<\/mtext><\/msub><mo>+<\/mo><mrow><munder><mo>∑<\/mo><mi>i<\/mi><\/munder><mrow><mo>(<\/mo><mo>±<\/mo><msub><mi>ρ<\/mi><mi>i<\/mi><\/msub><mi>g<\/mi><msub><mi>h<\/mi><mi>i<\/mi><\/msub><mo>)<\/mo><\/mrow><\/mrow><\/mrow>",
+                "<mrow><msub><mi>p<\/mi><mi>A<\/mi><\/msub><mo>=<\/mo><msub><mi>p<\/mi><mi>B<\/mi><\/msub><mtext>（同种连续液体同高程）<\/mtext><\/mrow>"
+              ],
+              "symbols": "ρᵢ：第 i 段液体密度；hᵢ：该段竖直高度差的大小；p初、p终：两端压强。",
+              "meaning": "沿静止液柱向下走加 ρgh，向上走减 ρgh；同一连续液体同高程压强相等。",
+              "conditions": "涉及分层液体时逐段计算；忽略界面毛细压差；表压和绝对压强不能混用。",
+              "keywords": [
+                "测压计",
+                "U形管",
+                "液柱",
+                "压差"
+              ]
+            },
+            {
+              "id": "f02-flat-force",
+              "title": "平面静水总压力",
+              "mathml": [
+                "<mrow><mi>F<\/mi><mo>=<\/mo><mi>ρ<\/mi><mi>g<\/mi><msub><mi>h<\/mi><mi>C<\/mi><\/msub><mi>S<\/mi><mo>=<\/mo><msub><mi>p<\/mi><mi>C<\/mi><\/msub><mi>S<\/mi><\/mrow>"
+              ],
+              "symbols": "S：受压平面面积；h_C：形心至自由液面竖直深度；p_C：形心表压。",
+              "meaning": "线性静水压分布的合力大小等于形心压强乘受压面积。",
+              "conditions": "均质静止液体、全部浸没或仅取实际浸没面积；单侧受压且自由液面表压为零；两侧受压需取净压力。",
+              "keywords": [
+                "平面压力",
+                "形心",
+                "闸门",
+                "面积"
+              ]
+            },
+            {
+              "id": "f02-center",
+              "title": "平面压力中心",
+              "mathml": [
+                "<mrow><msub><mi>y<\/mi><mi>D<\/mi><\/msub><mo>=<\/mo><msub><mi>y<\/mi><mi>C<\/mi><\/msub><mo>+<\/mo><mfrac><msub><mi>I<\/mi><mi>xc<\/mi><\/msub><mrow><msub><mi>y<\/mi><mi>C<\/mi><\/msub><mi>S<\/mi><\/mrow><\/mfrac><\/mrow>",
+                "<mrow><msub><mi>h<\/mi><mi>D<\/mi><\/msub><mo>=<\/mo><msub><mi>h<\/mi><mi>C<\/mi><\/msub><mo>+<\/mo><mfrac><mrow><msub><mi>I<\/mi><mi>xc<\/mi><\/msub><msup><mrow><mi mathvariant=\"normal\">sin<\/mi><mi>α<\/mi><\/mrow><mn>2<\/mn><\/msup><\/mrow><mrow><msub><mi>h<\/mi><mi>C<\/mi><\/msub><mi>S<\/mi><\/mrow><\/mfrac><\/mrow>",
+                "<mrow><msub><mi>h<\/mi><mi>D<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><mn>2<\/mn><mi>H<\/mi><\/mrow><mn>3<\/mn><\/mfrac><mtext>（上缘齐液面的竖直矩形）<\/mtext><\/mrow>"
+              ],
+              "symbols": "C：形心；D：压力中心；y：沿倾斜面从自由面交线量取；h：竖直深度；I_xc：通过形心且平行自由面交线的截面二次矩；α（alpha，阿尔法）：平面与水平面的夹角；H：矩形高度。",
+              "meaning": "压力随深度增大，因此压力中心通常比形心更深；合力对铰支点力臂取其作用线的垂直距离。",
+              "conditions": "单侧均质静水压力、自由液面表压为零；水平面或零形心深度时单独按均匀压力处理。",
+              "keywords": [
+                "压力中心",
+                "惯性矩",
+                "合力",
+                "力臂"
+              ]
+            },
+            {
+              "id": "f02-gate",
+              "title": "双侧完全浸没圆闸门（课堂例题）",
+              "mathml": [
+                "<mrow><mi>Δ<\/mi><mi>p<\/mi><mo>=<\/mo><mi>ρ<\/mi><mi>g<\/mi><mrow><mo>(<\/mo><msub><mi>H<\/mi><mn>1<\/mn><\/msub><mo>−<\/mo><msub><mi>H<\/mi><mn>2<\/mn><\/msub><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><mi>F<\/mi><mo>=<\/mo><mi>ρ<\/mi><mi>g<\/mi><mrow><mo>(<\/mo><msub><mi>H<\/mi><mn>1<\/mn><\/msub><mo>−<\/mo><msub><mi>H<\/mi><mn>2<\/mn><\/msub><mo>)<\/mo><\/mrow><mi>π<\/mi><msup><mi>R<\/mi><mn>2<\/mn><\/msup><\/mrow>",
+                "<mrow><msub><mi>I<\/mi><mi>xc<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><mi>π<\/mi><msup><mi>R<\/mi><mn>4<\/mn><\/msup><\/mrow><mn>4<\/mn><\/mfrac><\/mrow>",
+                "<mrow><msub><mi>l<\/mi><mi>F<\/mi><\/msub><mo>=<\/mo><mi>R<\/mi><mo>,<\/mo><msub><mi>l<\/mi><mi>T<\/mi><\/msub><mo>=<\/mo><mn>2<\/mn><mi>R<\/mi><mrow><mi mathvariant=\"normal\">cos<\/mi><mi>α<\/mi><\/mrow><\/mrow>",
+                "<mrow><mi>T<\/mi><mo>=<\/mo><mfrac><mi>F<\/mi><mrow><mn>2<\/mn><mrow><mi mathvariant=\"normal\">cos<\/mi><mi>α<\/mi><\/mrow><\/mrow><\/mfrac><\/mrow>"
+              ],
+              "symbols": "H₁、H₂：两侧液面标高（同一基准）；R：半径；F：净压力（取大小时用绝对值）；T：提升力；l_F、l_T：相应垂直力臂。",
+              "meaning": "同种液体两侧均完全浸没且液面压强相同，净压差与深度无关，合力过圆心；由铰轴力矩平衡求提升力。",
+              "conditions": "末两式仅对应课堂圆闸门特定铰轴与提升力几何；不能作为一般闸门力臂公式。",
+              "keywords": [
+                "圆形闸门",
+                "双侧静压",
+                "力臂",
+                "力矩"
+              ]
+            },
+            {
+              "id": "f02-curved",
+              "title": "曲面静水压力分力与合力",
+              "mathml": [
+                "<mrow><msub><mi>F<\/mi><mi>H<\/mi><\/msub><mo>=<\/mo><mi>ρ<\/mi><mi>g<\/mi><msub><mi>h<\/mi><mi>C<\/mi><\/msub><msub><mi>S<\/mi><mi>v<\/mi><\/msub><\/mrow>",
+                "<mrow><mo>|<\/mo><msub><mi>F<\/mi><mi>V<\/mi><\/msub><mo>|<\/mo><mo>=<\/mo><mi>ρ<\/mi><mi>g<\/mi><msub><mi>V<\/mi><mtext>压力体<\/mtext><\/msub><\/mrow>",
+                "<mrow><mi>F<\/mi><mo>=<\/mo><msqrt><mrow><msup><msub><mi>F<\/mi><mi>H<\/mi><\/msub><mn>2<\/mn><\/msup><mo>+<\/mo><msup><msub><mi>F<\/mi><mi>V<\/mi><\/msub><mn>2<\/mn><\/msup><\/mrow><\/msqrt><\/mrow>",
+                "<mrow><mrow><mi mathvariant=\"normal\">tan<\/mi><mi>θ<\/mi><\/mrow><mo>=<\/mo><mfrac><mrow><mo>|<\/mo><msub><mi>F<\/mi><mi>V<\/mi><\/msub><mo>|<\/mo><\/mrow><mrow><mo>|<\/mo><msub><mi>F<\/mi><mi>H<\/mi><\/msub><mo>|<\/mo><\/mrow><\/mfrac><\/mrow>"
+              ],
+              "symbols": "F_H：水平分力；S_v：相应竖直投影面积；h_C：投影形心深度；F_V：竖直分力；V压力体：由曲面、竖直投影面与自由液面（或延长面）围成的体积；θ：合力与水平夹角的大小。",
+              "meaning": "水平分力等于竖直投影上的静水总压力；竖直分力大小等于压力体的液重，作用线过其形心；按实际受压侧判断竖直方向。",
+              "conditions": "单侧静水压力，自由液面表压为零；合力式用于水平、竖直两正交分力的二维受力情形。",
+              "keywords": [
+                "曲面",
+                "压力体",
+                "水平分力",
+                "竖直分力"
+              ]
+            },
+            {
+              "id": "f02-buoyancy",
+              "title": "阿基米德浮力与漂浮平衡",
+              "mathml": [
+                "<mrow><msub><mi>F<\/mi><mi>B<\/mi><\/msub><mo>=<\/mo><mi>ρ<\/mi><mi>g<\/mi><msub><mi>V<\/mi><mtext>排<\/mtext><\/msub><\/mrow>",
+                "<mrow><msub><mi>F<\/mi><mi>B<\/mi><\/msub><mo>=<\/mo><mi>m<\/mi><mi>g<\/mi><mtext>（自由漂浮平衡）<\/mtext><\/mrow>"
+              ],
+              "symbols": "F_B：浮力；V排：排开流体的体积；ρ：流体密度；m：物体质量。",
+              "meaning": "浮力大小等于排开流体的重量，方向竖直向上，作用线过浮心（排水体积形心）。",
+              "conditions": "静止、均质流体且物体表面受到流体压力；漂浮平衡式仅有重力与浮力两项。",
+              "keywords": [
+                "浮力",
+                "浮心",
+                "排水体积"
+              ]
+            }
+          ]
         },
         {
           "id": "fluid-03",
           "number": 3,
           "title": "流体运动学基础",
-          "status": "pending",
-          "updatedAt": null,
-          "formulas": []
+          "status": "ready",
+          "updatedAt": "2026-12-20",
+          "formulas": [
+            {
+              "id": "f03-velocity",
+              "title": "欧拉速度场",
+              "mathml": [
+                "<mrow><mover accent=\"true\"><mi>V<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mrow><mi>u<\/mi><mover accent=\"true\"><mi>i<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>+<\/mo><mi>v<\/mi><mover accent=\"true\"><mi>j<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>+<\/mo><mi>w<\/mi><mover accent=\"true\"><mi>k<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><\/mrow><\/mrow>",
+                "<mrow><mi>u<\/mi><mo>=<\/mo><mrow><mi>u<\/mi><mo>(<\/mo><mi>x<\/mi><mo>,<\/mo><mi>y<\/mi><mo>,<\/mo><mi>z<\/mi><mo>,<\/mo><mi>t<\/mi><mo>)<\/mo><\/mrow><\/mrow>"
+              ],
+              "symbols": "u、v、w：x、y、z 方向速度分量；i⃗、j⃗、k⃗：直角坐标基矢量；t：时间。",
+              "meaning": "欧拉法在固定空间点描述流场，拉格朗日法则追踪特定流体质点。",
+              "conditions": "直角坐标系下连续流体速度场。",
+              "keywords": [
+                "流场",
+                "欧拉",
+                "拉格朗日",
+                "速度"
+              ]
+            },
+            {
+              "id": "f03-material",
+              "title": "物质导数（质点导数）",
+              "mathml": [
+                "<mrow><mfrac><mi>D<\/mi><mrow><mi>D<\/mi><mi>t<\/mi><\/mrow><\/mfrac><mo>=<\/mo><mfrac><mo>∂<\/mo><mrow><mo>∂<\/mo><mi>t<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mover accent=\"true\"><mi>V<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>·<\/mo><mo>∇<\/mo><\/mrow>",
+                "<mrow><mfrac><mrow><mi>D<\/mi><mi>u<\/mi><\/mrow><mrow><mi>D<\/mi><mi>t<\/mi><\/mrow><\/mfrac><mo>=<\/mo><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>t<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mi>u<\/mi><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>x<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mi>v<\/mi><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>y<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mi>w<\/mi><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>z<\/mi><\/mrow><\/mfrac><\/mrow>"
+              ],
+              "symbols": "D/Dt：跟随流体质点变化率；∂/∂t：固定位置的当地变化率；u、v、w：速度分量。",
+              "meaning": "总变化由固定点随时间的变化以及质点穿过非均匀流场带来的变化共同构成。",
+              "conditions": "速度场及待求场量具有必要的可微性，直角坐标表达式。",
+              "keywords": [
+                "物质导数",
+                "全导数",
+                "链式法则"
+              ]
+            },
+            {
+              "id": "f03-accel",
+              "title": "流体质点加速度：当地项与迁移项",
+              "mathml": [
+                "<mrow><mover accent=\"true\"><mi>a<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mfrac><mrow><mi>D<\/mi><mover accent=\"true\"><mi>V<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><\/mrow><mrow><mi>D<\/mi><mi>t<\/mi><\/mrow><\/mfrac><mo>=<\/mo><mfrac><mrow><mo>∂<\/mo><mover accent=\"true\"><mi>V<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><\/mrow><mrow><mo>∂<\/mo><mi>t<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mrow><mo>(<\/mo><mover accent=\"true\"><mi>V<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>·<\/mo><mo>∇<\/mo><mo>)<\/mo><\/mrow><mover accent=\"true\"><mi>V<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><\/mrow>",
+                "<mrow><msub><mi>a<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>t<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mi>u<\/mi><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>x<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mi>v<\/mi><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>y<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mi>w<\/mi><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>z<\/mi><\/mrow><\/mfrac><\/mrow>",
+                "<mrow><mi>a<\/mi><mo>=<\/mo><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>t<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mi>u<\/mi><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>x<\/mi><\/mrow><\/mfrac><mtext>（一维）<\/mtext><\/mrow>"
+              ],
+              "symbols": "a⃗：质点加速度，m/s²；第一项为当地（局部）加速度，第二项为迁移（对流）加速度。",
+              "meaning": "恒定流动只要求当地项为零；流速随空间改变时，仍可有迁移加速度。",
+              "conditions": "一般连续速度场；一维式要求仅有 x 方向速度且速度只依赖 x、t。",
+              "keywords": [
+                "加速度",
+                "当地",
+                "迁移",
+                "对流",
+                "恒定流动"
+              ]
+            },
+            {
+              "id": "f03-streamline",
+              "title": "流线与二维流线方程",
+              "mathml": [
+                "<mrow><mfrac><mrow><mi>d<\/mi><mi>x<\/mi><\/mrow><mi>u<\/mi><\/mfrac><mo>=<\/mo><mfrac><mrow><mi>d<\/mi><mi>y<\/mi><\/mrow><mi>v<\/mi><\/mfrac><mo>=<\/mo><mfrac><mrow><mi>d<\/mi><mi>z<\/mi><\/mrow><mi>w<\/mi><\/mfrac><\/mrow>",
+                "<mrow><mfrac><mrow><mi>d<\/mi><mi>y<\/mi><\/mrow><mrow><mi>d<\/mi><mi>x<\/mi><\/mrow><\/mfrac><mo>=<\/mo><mfrac><mi>v<\/mi><mi>u<\/mi><\/mfrac><mtext>（二维）<\/mtext><\/mrow>"
+              ],
+              "symbols": "dx、dy、dz：流线上切向微元；u、v、w：同一时刻的局部速度分量。",
+              "meaning": "流线上各点的切向方向与该时刻当地速度方向一致。",
+              "conditions": "固定时刻求解；分母不为零时使用比式，零分量处按切向条件处理。",
+              "keywords": [
+                "流线",
+                "速度场",
+                "方向"
+              ]
+            },
+            {
+              "id": "f03-pathline",
+              "title": "迹线（质点轨迹）",
+              "mathml": [
+                "<mrow><mfrac><mrow><mi>d<\/mi><mi>x<\/mi><\/mrow><mi>u<\/mi><\/mfrac><mo>=<\/mo><mfrac><mrow><mi>d<\/mi><mi>y<\/mi><\/mrow><mi>v<\/mi><\/mfrac><mo>=<\/mo><mfrac><mrow><mi>d<\/mi><mi>z<\/mi><\/mrow><mi>w<\/mi><\/mfrac><mo>=<\/mo><mi>d<\/mi><mi>t<\/mi><\/mrow>"
+              ],
+              "symbols": "t：随质点运动的时间；x(t)、y(t)、z(t)：质点坐标。",
+              "meaning": "迹线描述同一个质点随时间走过的路径；染色线是相继经过同一固定点质点的瞬时集合。",
+              "conditions": "通过给定初始位置、初始时刻积分；定常流动并满足相应初始条件时流线、迹线与染色线重合。",
+              "keywords": [
+                "迹线",
+                "染色线",
+                "流线"
+              ]
+            },
+            {
+              "id": "f03-divergence",
+              "title": "速度散度与不可压缩条件",
+              "mathml": [
+                "<mrow><mo>∇<\/mo><mo>·<\/mo><mover accent=\"true\"><mi>V<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>x<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><mo>∂<\/mo><mi>v<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>y<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><mo>∂<\/mo><mi>w<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>z<\/mi><\/mrow><\/mfrac><\/mrow>",
+                "<mrow><mo>∇<\/mo><mo>·<\/mo><mover accent=\"true\"><mi>V<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mn>0<\/mn><mtext>（不可压缩）<\/mtext><\/mrow>"
+              ],
+              "symbols": "∇·V⃗：速度散度，s⁻¹；三项为三个坐标方向线变形率。",
+              "meaning": "散度是微团的相对体积变化率；不可压缩微团体积不随运动改变。",
+              "conditions": "三维直角坐标；不可压缩流动的散度为零。",
+              "keywords": [
+                "散度",
+                "体积变化",
+                "线变形率",
+                "不可压缩"
+              ]
+            },
+            {
+              "id": "f03-shear-rate",
+              "title": "角变形率及牛顿流体剪应力",
+              "mathml": [
+                "<mrow><mover accent=\"true\"><msub><mi>γ<\/mi><mi>xy<\/mi><\/msub><mo>˙<\/mo><\/mover><mo>=<\/mo><mfrac><mrow><mo>∂<\/mo><mi>v<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>x<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>y<\/mi><\/mrow><\/mfrac><\/mrow>",
+                "<mrow><msub><mi>τ<\/mi><mi>xy<\/mi><\/msub><mo>=<\/mo><mi>μ<\/mi><mover accent=\"true\"><msub><mi>γ<\/mi><mi>xy<\/mi><\/msub><mo>˙<\/mo><\/mover><\/mrow>"
+              ],
+              "symbols": "γ̇_xy：xy 平面工程角变形率，s⁻¹；μ：动力黏度；τ_xy：相应黏性切应力。",
+              "meaning": "反映微团原先互相垂直的两线段夹角改变速度，两项相加。",
+              "conditions": "直角坐标；剪应力式用于各向同性牛顿流体。",
+              "keywords": [
+                "角变形率",
+                "剪切",
+                "速度梯度"
+              ]
+            },
+            {
+              "id": "f03-vorticity",
+              "title": "微团旋转角速度与涡量",
+              "mathml": [
+                "<mrow><mover accent=\"true\"><mi>ω<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mfrac><mn>1<\/mn><mn>2<\/mn><\/mfrac><mo>∇<\/mo><mo>×<\/mo><mover accent=\"true\"><mi>V<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><\/mrow>",
+                "<mrow><msub><mi>ω<\/mi><mi>z<\/mi><\/msub><mo>=<\/mo><mfrac><mn>1<\/mn><mn>2<\/mn><\/mfrac><mrow><mo>(<\/mo><mfrac><mrow><mo>∂<\/mo><mi>v<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>x<\/mi><\/mrow><\/mfrac><mo>−<\/mo><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>y<\/mi><\/mrow><\/mfrac><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><mover accent=\"true\"><mi>Ω<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mo>∇<\/mo><mo>×<\/mo><mover accent=\"true\"><mi>V<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mn>2<\/mn><mover accent=\"true\"><mi>ω<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><\/mrow>",
+                "<mrow><mover accent=\"true\"><mi>Ω<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mn>0<\/mn><mtext>（无旋）<\/mtext><\/mrow>"
+              ],
+              "symbols": "ω⃗（omega，欧米伽）：微团旋转角速度，s⁻¹；Ω⃗：涡量，s⁻¹。",
+              "meaning": "旋转角速度取速度梯度的反对称部分，涡量为其两倍；不要与角变形率的“相加”关系混淆。",
+              "conditions": "可微速度场；二维时无旋判据为 ∂v/∂x−∂u/∂y=0。",
+              "keywords": [
+                "旋转",
+                "涡量",
+                "无旋",
+                "有旋"
+              ]
+            }
+          ]
         },
         {
           "id": "fluid-04",
           "number": 4,
           "title": "流体动力学基础",
-          "status": "pending",
-          "updatedAt": null,
-          "formulas": []
+          "status": "studying",
+          "updatedAt": "2026-12-20",
+          "formulas": [
+            {
+              "id": "f04-rtt",
+              "title": "雷诺输运定理（固定控制体）",
+              "mathml": [
+                "<mrow><mfrac><mrow><mi>d<\/mi><msub><mi>B<\/mi><mtext>system<\/mtext><\/msub><\/mrow><mrow><mi>d<\/mi><mi>t<\/mi><\/mrow><\/mfrac><mo>=<\/mo><mfrac><mo>∂<\/mo><mrow><mo>∂<\/mo><mi>t<\/mi><\/mrow><\/mfrac><mrow><msub><mo>∫<\/mo><mi>CV<\/mi><\/msub><mrow><mi>ρ<\/mi><mi>b<\/mi><mi>d<\/mi><mi>V<\/mi><\/mrow><\/mrow><mo>+<\/mo><mrow><msub><mo>∫<\/mo><mi>CS<\/mi><\/msub><mrow><mi>ρ<\/mi><mi>b<\/mi><mrow><mo>(<\/mo><mover accent=\"true\"><mi>V<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>·<\/mo><mover accent=\"true\"><mi>n<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>)<\/mo><\/mrow><mi>d<\/mi><mi>A<\/mi><\/mrow><\/mrow><\/mrow>"
+              ],
+              "symbols": "B：系统广延量；b：单位质量所含 B；CV：控制体；CS：控制面；n⃗：控制面外法向；V⃗：流速。",
+              "meaning": "把系统量的变化率转换成控制体内积累率加穿过控制面的净流出率。",
+              "conditions": "固定控制体；若控制面移动，需要改用相对控制面的流速。",
+              "keywords": [
+                "雷诺输运定理",
+                "控制体",
+                "系统"
+              ]
+            },
+            {
+              "id": "f04-volume-flow",
+              "title": "体积流量与截面平均流速",
+              "mathml": [
+                "<mrow><mi>Q<\/mi><mo>=<\/mo><mi>A<\/mi><mi>V<\/mi><\/mrow>",
+                "<mrow><mi>A<\/mi><mo>=<\/mo><mfrac><mrow><mi>π<\/mi><msup><mi>d<\/mi><mn>2<\/mn><\/msup><\/mrow><mn>4<\/mn><\/mfrac><mo>,<\/mo><mi>Q<\/mi><mo>=<\/mo><mfrac><mrow><mi>π<\/mi><msup><mi>d<\/mi><mn>2<\/mn><\/msup><mi>V<\/mi><\/mrow><mn>4<\/mn><\/mfrac><\/mrow>"
+              ],
+              "symbols": "Q：体积流量，m³/s；A：过流断面面积；V：断面平均法向流速，m/s；d：圆管内径。",
+              "meaning": "单位时间通过过流断面的流体体积。",
+              "conditions": "断面平均法向速度定义；末式用于圆形满管截面。",
+              "keywords": [
+                "流量",
+                "圆管",
+                "平均流速"
+              ]
+            },
+            {
+              "id": "f04-mass-flow",
+              "title": "质量流量",
+              "mathml": [
+                "<mrow><mover accent=\"true\"><mi>m<\/mi><mo>˙<\/mo><\/mover><mo>=<\/mo><mi>ρ<\/mi><mi>A<\/mi><mi>V<\/mi><mo>=<\/mo><mi>ρ<\/mi><mi>Q<\/mi><\/mrow>"
+              ],
+              "symbols": "ṁ：质量流量，kg/s；ρ：密度；A：断面面积；V：平均法向流速。",
+              "meaning": "单位时间流过断面的质量；可压缩流动中密度与流速都会变化。",
+              "conditions": "断面密度近似均匀或相应质量流率定义。",
+              "keywords": [
+                "质量流率",
+                "连续方程",
+                "喷管"
+              ]
+            },
+            {
+              "id": "f04-continuity",
+              "title": "一维定常流动连续方程",
+              "mathml": [
+                "<mrow><msub><mi>ρ<\/mi><mn>1<\/mn><\/msub><msub><mi>A<\/mi><mn>1<\/mn><\/msub><msub><mi>V<\/mi><mn>1<\/mn><\/msub><mo>=<\/mo><msub><mi>ρ<\/mi><mn>2<\/mn><\/msub><msub><mi>A<\/mi><mn>2<\/mn><\/msub><msub><mi>V<\/mi><mn>2<\/mn><\/msub><\/mrow>",
+                "<mrow><msub><mi>A<\/mi><mn>1<\/mn><\/msub><msub><mi>V<\/mi><mn>1<\/mn><\/msub><mo>=<\/mo><msub><mi>A<\/mi><mn>2<\/mn><\/msub><msub><mi>V<\/mi><mn>2<\/mn><\/msub><mtext>（不可压缩）<\/mtext><\/mrow>",
+                "<mrow><msub><mi>Q<\/mi><mn>1<\/mn><\/msub><mo>=<\/mo><msub><mi>Q<\/mi><mn>2<\/mn><\/msub><mo>+<\/mo><msub><mi>Q<\/mi><mn>3<\/mn><\/msub><mtext>（单入口、双出口）<\/mtext><\/mrow>"
+              ],
+              "symbols": "1、2、3：流动断面编号；ρ：密度；A：面积；V：平均法向流速；Q：体积流量。",
+              "meaning": "质量守恒：定常时进入与流出的质量相等；等密度流动截面缩小则平均流速增大。",
+              "conditions": "定常、无质量源；前两式单通道无分支，末式不可压缩且无其他支路。",
+              "keywords": [
+                "连续方程",
+                "质量守恒",
+                "分流",
+                "截面变化"
+              ]
+            },
+            {
+              "id": "f04-bernoulli",
+              "title": "总流伯努利方程（提前讲过）",
+              "mathml": [
+                "<mrow><msub><mi>z<\/mi><mn>1<\/mn><\/msub><mo>+<\/mo><mfrac><msub><mi>p<\/mi><mn>1<\/mn><\/msub><mrow><mi>ρ<\/mi><mi>g<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><msub><mi>α<\/mi><mn>1<\/mn><\/msub><msup><msub><mi>V<\/mi><mn>1<\/mn><\/msub><mn>2<\/mn><\/msup><\/mrow><mrow><mn>2<\/mn><mi>g<\/mi><\/mrow><\/mfrac><mo>=<\/mo><msub><mi>z<\/mi><mn>2<\/mn><\/msub><mo>+<\/mo><mfrac><msub><mi>p<\/mi><mn>2<\/mn><\/msub><mrow><mi>ρ<\/mi><mi>g<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><msub><mi>α<\/mi><mn>2<\/mn><\/msub><msup><msub><mi>V<\/mi><mn>2<\/mn><\/msub><mn>2<\/mn><\/msup><\/mrow><mrow><mn>2<\/mn><mi>g<\/mi><\/mrow><\/mfrac><mo>+<\/mo><msub><mi>h<\/mi><mi>w<\/mi><\/msub><\/mrow>",
+                "<mrow><msub><mi>h<\/mi><mi>w<\/mi><\/msub><mo>=<\/mo><msub><mi>h<\/mi><mi>f<\/mi><\/msub><mo>+<\/mo><msub><mi>h<\/mi><mi>j<\/mi><\/msub><\/mrow>"
+              ],
+              "symbols": "z：位置水头；p/(ρg)：压强水头；αV²/(2g)：速度水头；α：动能修正系数；h_w：总水头损失；h_f：沿程损失；h_j：局部损失。各水头单位 m。",
+              "meaning": "各项分别对应单位重量流体的位置能、压力能、动能及机械能损失。",
+              "conditions": "定常不可压缩流动、适当选取两过流断面、重力场，无泵或水轮机等对流体额外做功；同一压强基准。",
+              "keywords": [
+                "伯努利",
+                "能量方程",
+                "水头压强",
+                "沿程损失",
+                "局部损失"
+              ]
+            }
+          ]
         },
         {
           "id": "fluid-05",
@@ -343,9 +890,104 @@ html:has(body.mechanics-route){scroll-behavior:auto} body.mechanics-route main{w
           "id": "fluid-07",
           "number": 7,
           "title": "通道内的粘性流动",
-          "status": "pending",
-          "updatedAt": null,
-          "formulas": []
+          "status": "studying",
+          "updatedAt": "2026-12-20",
+          "formulas": [
+            {
+              "id": "f07-reynolds",
+              "title": "雷诺数与圆管流态",
+              "mathml": [
+                "<mrow><mi>Re<\/mi><mo>=<\/mo><mfrac><mrow><mi>ρ<\/mi><mi>V<\/mi><mi>l<\/mi><\/mrow><mi>μ<\/mi><\/mfrac><mo>=<\/mo><mfrac><mrow><mi>V<\/mi><mi>l<\/mi><\/mrow><mi>ν<\/mi><\/mfrac><\/mrow>",
+                "<mrow><mi>Re<\/mi><mo>=<\/mo><mfrac><mrow><mi>V<\/mi><mi>d<\/mi><\/mrow><mi>ν<\/mi><\/mfrac><mtext>（圆管）<\/mtext><\/mrow>"
+              ],
+              "symbols": "Re：雷诺数，无量纲；V：特征流速；l：特征长度；d：圆管内径；μ：动力黏度；ν：运动黏度。",
+              "meaning": "表征惯性力与黏性力的相对大小，不是固定的热力学状态量。",
+              "conditions": "圆管常用 Re＜约2300 判为层流、Re＞约4000 判为湍流，中间为过渡区；实际临界值受扰动及教材约定影响。",
+              "keywords": [
+                "雷诺数",
+                "层流",
+                "湍流",
+                "紊流"
+              ]
+            },
+            {
+              "id": "f07-darcy",
+              "title": "达西–魏斯巴赫沿程水头损失",
+              "mathml": [
+                "<mrow><msub><mi>h<\/mi><mi>f<\/mi><\/msub><mo>=<\/mo><mi>f<\/mi><mfrac><mi>l<\/mi><mi>d<\/mi><\/mfrac><mfrac><msup><mi>V<\/mi><mn>2<\/mn><\/msup><mrow><mn>2<\/mn><mi>g<\/mi><\/mrow><\/mfrac><\/mrow>"
+              ],
+              "symbols": "h_f：沿程损失，m；f（教材或习题亦写 λ）：达西沿程阻力系数；l：管长；d：内径；V：断面平均流速。",
+              "meaning": "流体沿管道流动因黏性耗散损失机械能；管长、速度和阻力系数影响损失。",
+              "conditions": "定常满管流；系数必须采用达西系数而非 Fanning 系数。",
+              "keywords": [
+                "沿程损失",
+                "管道",
+                "达西",
+                "摩擦系数"
+              ]
+            },
+            {
+              "id": "f07-laminar",
+              "title": "充分发展圆管层流阻力系数",
+              "mathml": [
+                "<mrow><mi>λ<\/mi><mo>=<\/mo><mfrac><mn>64<\/mn><mi>Re<\/mi><\/mfrac><\/mrow>"
+              ],
+              "symbols": "λ（lambda，兰姆达）：达西沿程阻力系数（与本文 f 同义）；Re：按管径和平均速度定义。",
+              "meaning": "层流阻力系数随雷诺数增大而减小。",
+              "conditions": "定常不可压缩牛顿流体；直圆管内充分发展的层流。",
+              "keywords": [
+                "层流",
+                "达西阻力系数"
+              ]
+            },
+            {
+              "id": "f07-local",
+              "title": "局部水头损失",
+              "mathml": [
+                "<mrow><msub><mi>h<\/mi><mi>j<\/mi><\/msub><mo>=<\/mo><mrow><munder><mo>∑<\/mo><mi>i<\/mi><\/munder><mrow><msub><mi>ζ<\/mi><mi>i<\/mi><\/msub><mfrac><msup><msub><mi>V<\/mi><mi>i<\/mi><\/msub><mn>2<\/mn><\/msup><mrow><mn>2<\/mn><mi>g<\/mi><\/mrow><\/mfrac><\/mrow><\/mrow><\/mrow>"
+              ],
+              "symbols": "ζ（zeta，泽塔）：局部阻力系数；Vᵢ：第 i 个局部构件所对应的规定参考速度。",
+              "meaning": "弯头、阀门、截面突变等引起流动结构改变与耗散，多处损失相加。",
+              "conditions": "按各阻力系数定义选择速度；不同管径时不能直接共用一个 V。",
+              "keywords": [
+                "局部损失",
+                "弯头",
+                "阀门",
+                "突缩"
+              ]
+            },
+            {
+              "id": "f07-total",
+              "title": "沿程与局部损失合计",
+              "mathml": [
+                "<mrow><msub><mi>h<\/mi><mi>w<\/mi><\/msub><mo>=<\/mo><msub><mi>h<\/mi><mi>f<\/mi><\/msub><mo>+<\/mo><msub><mi>h<\/mi><mi>j<\/mi><\/msub><\/mrow>"
+              ],
+              "symbols": "h_w：两断面之间总水头损失；h_f、h_j：这段管路沿程、局部水头损失。",
+              "meaning": "把两类机械能损失加入伯努利方程；管段和局部构件逐一计入。",
+              "conditions": "两选定断面之间的定常管路计算；水头均以相同单位 m 计。",
+              "keywords": [
+                "水头损失",
+                "管路",
+                "伯努利"
+              ]
+            },
+            {
+              "id": "f07-empirical",
+              "title": "湍流沿程阻力系数（课堂习题给定）",
+              "mathml": [
+                "<mrow><mi>f<\/mi><mo>=<\/mo><mn>0.11<\/mn><msup><mrow><mo>(<\/mo><mfrac><mn>68<\/mn><mi>Re<\/mi><\/mfrac><mo>+<\/mo><mfrac><mi>Δ<\/mi><mi>d<\/mi><\/mfrac><mo>)<\/mo><\/mrow><mn>0.25<\/mn><\/msup><\/mrow>"
+              ],
+              "symbols": "f：达西沿程阻力系数；Δ：管壁绝对粗糙度；d：管径；Re：雷诺数。",
+              "meaning": "习题采用的经验关系同时考虑雷诺数和相对粗糙度。",
+              "conditions": "仅在习题给定或教材明确允许的湍流条件下使用；不能替代所有流态的阻力公式。",
+              "keywords": [
+                "粗糙度",
+                "湍流",
+                "经验式",
+                "2022A卷"
+              ]
+            }
+          ]
         },
         {
           "id": "fluid-08",
@@ -374,9 +1016,200 @@ html:has(body.mechanics-route){scroll-behavior:auto} body.mechanics-route main{w
           "id": "elastic-01",
           "number": 1,
           "title": "绪论",
-          "status": "pending",
-          "updatedAt": null,
-          "formulas": []
+          "status": "studying",
+          "updatedAt": "2026-12-20",
+          "formulas": [
+            {
+              "id": "e01-equilibrium",
+              "title": "微元静力平衡方程（第一基本关系）",
+              "mathml": [
+                "<mrow><msub><mi>σ<\/mi><mrow><mi>i<\/mi><mi>j<\/mi><mo>,<\/mo><mi>j<\/mi><\/mrow><\/msub><mo>+<\/mo><msub><mi>X<\/mi><mi>i<\/mi><\/msub><mo>=<\/mo><mn>0<\/mn><\/mrow>",
+                "<mrow><mfrac><mrow><mo>∂<\/mo><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><\/mrow><mrow><mo>∂<\/mo><mi>x<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><mo>∂<\/mo><msub><mi>τ<\/mi><mi>xy<\/mi><\/msub><\/mrow><mrow><mo>∂<\/mo><mi>y<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><mo>∂<\/mo><msub><mi>τ<\/mi><mi>zx<\/mi><\/msub><\/mrow><mrow><mo>∂<\/mo><mi>z<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mi>X<\/mi><mo>=<\/mo><mn>0<\/mn><\/mrow>",
+                "<mrow><mfrac><mrow><mo>∂<\/mo><msub><mi>τ<\/mi><mi>xy<\/mi><\/msub><\/mrow><mrow><mo>∂<\/mo><mi>x<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><mo>∂<\/mo><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><\/mrow><mrow><mo>∂<\/mo><mi>y<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><mo>∂<\/mo><msub><mi>τ<\/mi><mi>yz<\/mi><\/msub><\/mrow><mrow><mo>∂<\/mo><mi>z<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mi>Y<\/mi><mo>=<\/mo><mn>0<\/mn><\/mrow>",
+                "<mrow><mfrac><mrow><mo>∂<\/mo><msub><mi>τ<\/mi><mi>zx<\/mi><\/msub><\/mrow><mrow><mo>∂<\/mo><mi>x<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><mo>∂<\/mo><msub><mi>τ<\/mi><mi>yz<\/mi><\/msub><\/mrow><mrow><mo>∂<\/mo><mi>y<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><mo>∂<\/mo><msub><mi>σ<\/mi><mi>z<\/mi><\/msub><\/mrow><mrow><mo>∂<\/mo><mi>z<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mi>Z<\/mi><mo>=<\/mo><mn>0<\/mn><\/mrow>"
+              ],
+              "symbols": "σ（sigma，西格玛）：正应力；τ（tau，套）：切应力；X、Y、Z：单位体积体力分量，N/m³；逗号后 j 表示对 xⱼ 求偏导，重复指标求和；拉应力为正。",
+              "meaning": "内部应力梯度与体力平衡。弹性力学基本未知量有3个位移、6个独立应力及6个独立应变，共15个。",
+              "conditions": "静力、小变形经典连续体；无体偶力，切应力互等（τ_xy=τ_yx 等）。",
+              "keywords": [
+                "平衡方程",
+                "三大基本关系",
+                "体力",
+                "力法"
+              ]
+            },
+            {
+              "id": "e01-geometry",
+              "title": "小变形几何方程（第二基本关系）",
+              "mathml": [
+                "<mrow><msub><mi>ε<\/mi><mi>ij<\/mi><\/msub><mo>=<\/mo><mfrac><mn>1<\/mn><mn>2<\/mn><\/mfrac><mrow><mo>(<\/mo><msub><mi>u<\/mi><mrow><mi>i<\/mi><mo>,<\/mo><mi>j<\/mi><\/mrow><\/msub><mo>+<\/mo><msub><mi>u<\/mi><mrow><mi>j<\/mi><mo>,<\/mo><mi>i<\/mi><\/mrow><\/msub><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><msub><mi>ε<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>x<\/mi><\/mrow><\/mfrac><mo>,<\/mo><msub><mi>ε<\/mi><mi>y<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><mo>∂<\/mo><mi>v<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>y<\/mi><\/mrow><\/mfrac><mo>,<\/mo><msub><mi>ε<\/mi><mi>z<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><mo>∂<\/mo><mi>w<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>z<\/mi><\/mrow><\/mfrac><\/mrow>",
+                "<mrow><msub><mi>γ<\/mi><mi>xy<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>y<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><mo>∂<\/mo><mi>v<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>x<\/mi><\/mrow><\/mfrac><\/mrow>",
+                "<mrow><msub><mi>γ<\/mi><mi>yz<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><mo>∂<\/mo><mi>v<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>z<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><mo>∂<\/mo><mi>w<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>y<\/mi><\/mrow><\/mfrac><\/mrow>",
+                "<mrow><msub><mi>γ<\/mi><mi>zx<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><mo>∂<\/mo><mi>w<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>x<\/mi><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mrow><mo>∂<\/mo><mi>u<\/mi><\/mrow><mrow><mo>∂<\/mo><mi>z<\/mi><\/mrow><\/mfrac><\/mrow>"
+              ],
+              "symbols": "ε（epsilon，艾普西龙）：线应变或应变张量分量；γ（gamma，伽马）：工程剪应变；u、v、w：x、y、z 向位移分量。",
+              "meaning": "将位移场的空间变化转换为长度相对变化及夹角变化。",
+              "conditions": "小变形、小转角，直角坐标。",
+              "keywords": [
+                "几何方程",
+                "位移",
+                "应变",
+                "三大基本关系"
+              ]
+            },
+            {
+              "id": "e01-shear-convention",
+              "title": "工程剪应变与张量剪应变",
+              "mathml": [
+                "<mrow><msub><mi>γ<\/mi><mi>xy<\/mi><\/msub><mo>=<\/mo><mn>2<\/mn><msub><mi>ε<\/mi><mi>xy<\/mi><\/msub><\/mrow>"
+              ],
+              "symbols": "γ_xy：工程剪应变；ε_xy：应变张量非对角分量。",
+              "meaning": "张量剪应变是工程剪应变的一半，使用本构式或矩阵时必须识别定义。",
+              "conditions": "小应变，经典工程剪应变记号；其他两个坐标平面同理。",
+              "keywords": [
+                "工程剪应变",
+                "张量",
+                "二倍关系"
+              ]
+            },
+            {
+              "id": "e01-body-traction",
+              "title": "体力与面力的边界关系",
+              "mathml": [
+                "<mrow><mover accent=\"true\"><mi>t<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mrow><mi>σ<\/mi><mo>·<\/mo><mover accent=\"true\"><mi>n<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><\/mrow><\/mrow>",
+                "<mrow><msub><mi>t<\/mi><mi>i<\/mi><\/msub><mo>=<\/mo><msub><mi>σ<\/mi><mi>ij<\/mi><\/msub><msub><mi>n<\/mi><mi>j<\/mi><\/msub><\/mrow>",
+                "<mrow><msub><mi>t<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><msub><mi>n<\/mi><mi>x<\/mi><\/msub><mo>+<\/mo><msub><mi>τ<\/mi><mi>xy<\/mi><\/msub><msub><mi>n<\/mi><mi>y<\/mi><\/msub><mo>+<\/mo><msub><mi>τ<\/mi><mi>zx<\/mi><\/msub><msub><mi>n<\/mi><mi>z<\/mi><\/msub><\/mrow>",
+                "<mrow><msub><mi>t<\/mi><mi>y<\/mi><\/msub><mo>=<\/mo><msub><mi>τ<\/mi><mi>xy<\/mi><\/msub><msub><mi>n<\/mi><mi>x<\/mi><\/msub><mo>+<\/mo><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><msub><mi>n<\/mi><mi>y<\/mi><\/msub><mo>+<\/mo><msub><mi>τ<\/mi><mi>yz<\/mi><\/msub><msub><mi>n<\/mi><mi>z<\/mi><\/msub><\/mrow>",
+                "<mrow><msub><mi>t<\/mi><mi>z<\/mi><\/msub><mo>=<\/mo><msub><mi>τ<\/mi><mi>zx<\/mi><\/msub><msub><mi>n<\/mi><mi>x<\/mi><\/msub><mo>+<\/mo><msub><mi>τ<\/mi><mi>yz<\/mi><\/msub><msub><mi>n<\/mi><mi>y<\/mi><\/msub><mo>+<\/mo><msub><mi>σ<\/mi><mi>z<\/mi><\/msub><msub><mi>n<\/mi><mi>z<\/mi><\/msub><\/mrow>"
+              ],
+              "symbols": "t⃗：给定面力矢量，N/m²；σ：应力张量；n⃗：边界外法向单位矢量；nₓ、nᵧ、n_z：其方向余弦。",
+              "meaning": "应力张量必须乘边界外法向才能给出该面上的实际外力矢量。",
+              "conditions": "连续体表面，应力边界条件；上式用应力对称性。",
+              "keywords": [
+                "面力",
+                "应力边界",
+                "Cauchy",
+                "方向余弦",
+                "外法向"
+              ]
+            },
+            {
+              "id": "e01-boundary-sign",
+              "title": "平面应力边界正负号与外压",
+              "mathml": [
+                "<mrow><mover accent=\"true\"><mi>t<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mo>−<\/mo><mi>p<\/mi><mover accent=\"true\"><mi>n<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mtext>（外部压力）<\/mtext><\/mrow>",
+                "<mrow><msub><mi>t<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><mo>,<\/mo><msub><mi>t<\/mi><mi>y<\/mi><\/msub><mo>=<\/mo><msub><mi>τ<\/mi><mi>xy<\/mi><\/msub><mtext>（右侧 x 正法向）<\/mtext><\/mrow>",
+                "<mrow><msub><mi>t<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><mo>−<\/mo><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><mo>,<\/mo><msub><mi>t<\/mi><mi>y<\/mi><\/msub><mo>=<\/mo><mo>−<\/mo><msub><mi>τ<\/mi><mi>xy<\/mi><\/msub><mtext>（左侧 x 负法向）<\/mtext><\/mrow>",
+                "<mrow><msub><mi>t<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><msub><mi>τ<\/mi><mi>xy<\/mi><\/msub><mo>,<\/mo><msub><mi>t<\/mi><mi>y<\/mi><\/msub><mo>=<\/mo><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><mtext>（上侧 y 正法向）<\/mtext><\/mrow>",
+                "<mrow><msub><mi>t<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><mo>−<\/mo><msub><mi>τ<\/mi><mi>xy<\/mi><\/msub><mo>,<\/mo><msub><mi>t<\/mi><mi>y<\/mi><\/msub><mo>=<\/mo><mo>−<\/mo><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><mtext>（下侧 y 负法向）<\/mtext><\/mrow>"
+              ],
+              "symbols": "p：外部正压力大小；tₓ、tᵧ：面力的坐标分量；σₓ、σᵧ、τ_xy：边界处应力分量。",
+              "meaning": "先确定外法向，再将面力与应力对应，外压沿外法线反方向。",
+              "conditions": "边界法向分别为 ±x 或 ±y；斜面用一般面力公式。",
+              "keywords": [
+                "应力边界",
+                "正负号",
+                "外压",
+                "支承"
+              ]
+            },
+            {
+              "id": "e01-displacement-boundary",
+              "title": "位移边界与自由表面",
+              "mathml": [
+                "<mrow><mover accent=\"true\"><mi>u<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mover accent=\"true\"><mover accent=\"true\"><mi>u<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo stretchy=\"true\">¯<\/mo><\/mover><mtext>（位移边界）<\/mtext><\/mrow>",
+                "<mrow><mover accent=\"true\"><mi>t<\/mi><mo stretchy=\"true\">→<\/mo><\/mover><mo>=<\/mo><mover accent=\"true\"><mn>0<\/mn><mo stretchy=\"true\">→<\/mo><\/mover><mtext>（自由表面）<\/mtext><\/mrow>"
+              ],
+              "symbols": "u⃗：位移矢量；带横线的 u⃗：指定边界位移；t⃗：面力。",
+              "meaning": "位移边界约束运动；自由表面规定面力为零，并不意味着内部应力处处为零。",
+              "conditions": "按实际约束选择三个位移分量或部分分量；自由表面无外部面力。",
+              "keywords": [
+                "位移边界",
+                "自由表面",
+                "条件"
+              ]
+            },
+            {
+              "id": "e01-hooke",
+              "title": "三维广义胡克定律（第三基本关系）",
+              "mathml": [
+                "<mrow><msub><mi>ε<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><mfrac><mn>1<\/mn><mi>E<\/mi><\/mfrac><mrow><mo>(<\/mo><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><mo>−<\/mo><mi>ν<\/mi><mrow><mo>(<\/mo><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><mo>+<\/mo><msub><mi>σ<\/mi><mi>z<\/mi><\/msub><mo>)<\/mo><\/mrow><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><msub><mi>ε<\/mi><mi>y<\/mi><\/msub><mo>=<\/mo><mfrac><mn>1<\/mn><mi>E<\/mi><\/mfrac><mrow><mo>(<\/mo><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><mo>−<\/mo><mi>ν<\/mi><mrow><mo>(<\/mo><msub><mi>σ<\/mi><mi>z<\/mi><\/msub><mo>+<\/mo><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><mo>)<\/mo><\/mrow><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><msub><mi>ε<\/mi><mi>z<\/mi><\/msub><mo>=<\/mo><mfrac><mn>1<\/mn><mi>E<\/mi><\/mfrac><mrow><mo>(<\/mo><msub><mi>σ<\/mi><mi>z<\/mi><\/msub><mo>−<\/mo><mi>ν<\/mi><mrow><mo>(<\/mo><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><mo>+<\/mo><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><mo>)<\/mo><\/mrow><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><msub><mi>γ<\/mi><mi>xy<\/mi><\/msub><mo>=<\/mo><mfrac><msub><mi>τ<\/mi><mi>xy<\/mi><\/msub><mi>G<\/mi><\/mfrac><mo>,<\/mo><msub><mi>γ<\/mi><mi>yz<\/mi><\/msub><mo>=<\/mo><mfrac><msub><mi>τ<\/mi><mi>yz<\/mi><\/msub><mi>G<\/mi><\/mfrac><mo>,<\/mo><msub><mi>γ<\/mi><mi>zx<\/mi><\/msub><mo>=<\/mo><mfrac><msub><mi>τ<\/mi><mi>zx<\/mi><\/msub><mi>G<\/mi><\/mfrac><\/mrow>"
+              ],
+              "symbols": "E：杨氏模量（Pa）；ν（nu，纽）：泊松比，无量纲；G：剪切模量（Pa）；正应力取拉为正。",
+              "meaning": "由单向胡克定律、横向泊松效应和线性叠加得到；某方向应变同时受到三个正应力的影响。",
+              "conditions": "均匀各向同性线弹性材料，小变形，无初始、温度或塑性应变。",
+              "keywords": [
+                "广义胡克定律",
+                "物理方程",
+                "本构",
+                "泊松效应"
+              ]
+            },
+            {
+              "id": "e01-moduli",
+              "title": "弹性模量、泊松比与剪切模量",
+              "mathml": [
+                "<mrow><mi>G<\/mi><mo>=<\/mo><mfrac><mi>E<\/mi><mrow><mn>2<\/mn><mrow><mo>(<\/mo><mn>1<\/mn><mo>+<\/mo><mi>ν<\/mi><mo>)<\/mo><\/mrow><\/mrow><\/mfrac><\/mrow>",
+                "<mrow><mi>ν<\/mi><mo>=<\/mo><mo>−<\/mo><mfrac><msub><mi>ε<\/mi><mtext>横<\/mtext><\/msub><msub><mi>ε<\/mi><mtext>纵<\/mtext><\/msub><\/mfrac><\/mrow>",
+                "<mrow><mi>σ<\/mi><mo>=<\/mo><mi>E<\/mi><mi>ε<\/mi><mtext>（单向应力）<\/mtext><\/mrow>",
+                "<mrow><mi>τ<\/mi><mo>=<\/mo><mi>G<\/mi><mi>γ<\/mi><\/mrow>"
+              ],
+              "symbols": "E：弹性模量；G：剪切模量；ν：泊松比；ε横、ε纵：单向拉/压下横、纵向应变；γ：工程剪应变。",
+              "meaning": "泊松比体现纵向受力时的横向变形；各向同性材料的 E、ν、G 中只有两个独立。",
+              "conditions": "各向同性线弹性；泊松比式为单向应力状态；剪应变用工程定义。",
+              "keywords": [
+                "剪切模量",
+                "泊松比",
+                "单向胡克"
+              ]
+            },
+            {
+              "id": "e01-plane-stress",
+              "title": "平面应力状态：判据与本构",
+              "mathml": [
+                "<mrow><msub><mi>σ<\/mi><mi>z<\/mi><\/msub><mo>=<\/mo><msub><mi>τ<\/mi><mi>xz<\/mi><\/msub><mo>=<\/mo><msub><mi>τ<\/mi><mi>yz<\/mi><\/msub><mo>=<\/mo><mn>0<\/mn><\/mrow>",
+                "<mrow><msub><mi>ε<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><mo>−<\/mo><mi>ν<\/mi><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><\/mrow><mi>E<\/mi><\/mfrac><mo>,<\/mo><msub><mi>ε<\/mi><mi>y<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><mo>−<\/mo><mi>ν<\/mi><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><\/mrow><mi>E<\/mi><\/mfrac><\/mrow>",
+                "<mrow><msub><mi>ε<\/mi><mi>z<\/mi><\/msub><mo>=<\/mo><mo>−<\/mo><mfrac><mi>ν<\/mi><mi>E<\/mi><\/mfrac><mrow><mo>(<\/mo><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><mo>+<\/mo><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><mo>)<\/mo><\/mrow><mo>,<\/mo><msub><mi>γ<\/mi><mi>xy<\/mi><\/msub><mo>=<\/mo><mfrac><msub><mi>τ<\/mi><mi>xy<\/mi><\/msub><mi>G<\/mi><\/mfrac><\/mrow>",
+                "<mrow><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><mfrac><mi>E<\/mi><mrow><mn>1<\/mn><mo>−<\/mo><msup><mi>ν<\/mi><mn>2<\/mn><\/msup><\/mrow><\/mfrac><mrow><mo>(<\/mo><msub><mi>ε<\/mi><mi>x<\/mi><\/msub><mo>+<\/mo><mi>ν<\/mi><msub><mi>ε<\/mi><mi>y<\/mi><\/msub><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><mo>=<\/mo><mfrac><mi>E<\/mi><mrow><mn>1<\/mn><mo>−<\/mo><msup><mi>ν<\/mi><mn>2<\/mn><\/msup><\/mrow><\/mfrac><mrow><mo>(<\/mo><msub><mi>ε<\/mi><mi>y<\/mi><\/msub><mo>+<\/mo><mi>ν<\/mi><msub><mi>ε<\/mi><mi>x<\/mi><\/msub><mo>)<\/mo><\/mrow><\/mrow>"
+              ],
+              "symbols": "z 为厚度方向；σ_z、τ_xz、τ_yz：面外应力；ε_z：厚度应变，其一般不为零。",
+              "meaning": "面外应力近似为零，但板受面内拉压时可因泊松效应产生厚度变形。",
+              "conditions": "薄板承受面内载荷、上下表面近似无面外力；各向同性线弹性。",
+              "keywords": [
+                "平面应力",
+                "薄板",
+                "泊松效应",
+                "本构简化"
+              ]
+            },
+            {
+              "id": "e01-plane-strain",
+              "title": "平面应变状态：判据与本构",
+              "mathml": [
+                "<mrow><msub><mi>ε<\/mi><mi>z<\/mi><\/msub><mo>=<\/mo><msub><mi>γ<\/mi><mi>xz<\/mi><\/msub><mo>=<\/mo><msub><mi>γ<\/mi><mi>yz<\/mi><\/msub><mo>=<\/mo><mn>0<\/mn><\/mrow>",
+                "<mrow><msub><mi>σ<\/mi><mi>z<\/mi><\/msub><mo>=<\/mo><mi>ν<\/mi><mrow><mo>(<\/mo><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><mo>+<\/mo><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><msub><mi>ε<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><mn>1<\/mn><mo>+<\/mo><mi>ν<\/mi><\/mrow><mi>E<\/mi><\/mfrac><mrow><mo>(<\/mo><mrow><mo>(<\/mo><mn>1<\/mn><mo>−<\/mo><mi>ν<\/mi><mo>)<\/mo><\/mrow><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><mo>−<\/mo><mi>ν<\/mi><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><msub><mi>ε<\/mi><mi>y<\/mi><\/msub><mo>=<\/mo><mfrac><mrow><mn>1<\/mn><mo>+<\/mo><mi>ν<\/mi><\/mrow><mi>E<\/mi><\/mfrac><mrow><mo>(<\/mo><mrow><mo>(<\/mo><mn>1<\/mn><mo>−<\/mo><mi>ν<\/mi><mo>)<\/mo><\/mrow><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><mo>−<\/mo><mi>ν<\/mi><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><msub><mi>γ<\/mi><mi>xy<\/mi><\/msub><mo>=<\/mo><mfrac><msub><mi>τ<\/mi><mi>xy<\/mi><\/msub><mi>G<\/mi><\/mfrac><\/mrow>",
+                "<mrow><msub><mi>σ<\/mi><mi>x<\/mi><\/msub><mo>=<\/mo><mfrac><mi>E<\/mi><mrow><mrow><mo>(<\/mo><mn>1<\/mn><mo>+<\/mo><mi>ν<\/mi><mo>)<\/mo><\/mrow><mrow><mo>(<\/mo><mn>1<\/mn><mo>−<\/mo><mn>2<\/mn><mi>ν<\/mi><mo>)<\/mo><\/mrow><\/mrow><\/mfrac><mrow><mo>(<\/mo><mrow><mo>(<\/mo><mn>1<\/mn><mo>−<\/mo><mi>ν<\/mi><mo>)<\/mo><\/mrow><msub><mi>ε<\/mi><mi>x<\/mi><\/msub><mo>+<\/mo><mi>ν<\/mi><msub><mi>ε<\/mi><mi>y<\/mi><\/msub><mo>)<\/mo><\/mrow><\/mrow>",
+                "<mrow><msub><mi>σ<\/mi><mi>y<\/mi><\/msub><mo>=<\/mo><mfrac><mi>E<\/mi><mrow><mrow><mo>(<\/mo><mn>1<\/mn><mo>+<\/mo><mi>ν<\/mi><mo>)<\/mo><\/mrow><mrow><mo>(<\/mo><mn>1<\/mn><mo>−<\/mo><mn>2<\/mn><mi>ν<\/mi><mo>)<\/mo><\/mrow><\/mrow><\/mfrac><mrow><mo>(<\/mo><mi>ν<\/mi><msub><mi>ε<\/mi><mi>x<\/mi><\/msub><mo>+<\/mo><mrow><mo>(<\/mo><mn>1<\/mn><mo>−<\/mo><mi>ν<\/mi><mo>)<\/mo><\/mrow><msub><mi>ε<\/mi><mi>y<\/mi><\/msub><mo>)<\/mo><\/mrow><\/mrow>"
+              ],
+              "symbols": "z：长结构纵向；ε_z、γ_xz、γ_yz：面外应变；σ_z：由于约束产生的面外应力，一般不为零。",
+              "meaning": "纵向变形被约束时仍可能存在纵向正应力，不能照搬平面应力的本构关系。",
+              "conditions": "足够长且纵向变形受约束、载荷与几何沿纵向近似不变，远离端部；各向同性线弹性。",
+              "keywords": [
+                "平面应变",
+                "长结构",
+                "面外应力",
+                "本构简化"
+              ]
+            }
+          ]
         },
         {
           "id": "elastic-02",
